@@ -148,7 +148,7 @@ Urban-Digital-Twin/
 - Ward-level public data cannot see drain condition or lake-bund strength, which drive waterlogging and tank breaches.
 - The ward map is the 150-ward GHMC map (145 wards in OpenStreetMap). GHMC was re-delimited into 300 wards in December 2025 and split into three corporations in February 2026; no machine-readable boundary file for the new wards is published yet.
 
-## Next steps (Capstone-II)
+## Next steps
 
 Street-level storm-drain network (GHMC GIS), geolocated HYDRAA waterlogging points, lake-bund condition data, the new 300-ward boundaries, and extending the same architecture to road-infrastructure risk.
 
