@@ -1,0 +1,1602 @@
+{
+  "event": "13\u201314 October 2020",
+  "conditions": {
+    "wet_antecedent": true,
+    "reservoir_release": true,
+    "peak_hour_fraction": 0.15,
+    "drain_capacity_mm_hr": 13.5
+  },
+  "rainfall": {
+    "source": "TSDPS automatic weather stations (13 Oct 2020, until 11 pm), via Telangana Today",
+    "stations_used": [
+      {
+        "station": "Saroornagar",
+        "rain_mm": 267,
+        "ward_name_full": "Ward 19 Saroornagar"
+      },
+      {
+        "station": "Uppal",
+        "rain_mm": 248,
+        "ward_name_full": "Ward 10 Uppal"
+      },
+      {
+        "station": "Musheerabad",
+        "rain_mm": 245,
+        "ward_name_full": "Ward 86 Musheerabad"
+      },
+      {
+        "station": "Kapra",
+        "rain_mm": 211,
+        "ward_name_full": "Ward 1 Kapra"
+      },
+      {
+        "station": "Balanagar",
+        "rain_mm": 208,
+        "ward_name_full": "Ward 120 Balanagar"
+      },
+      {
+        "station": "Malkajgiri",
+        "rain_mm": 200,
+        "ward_name_full": "Ward 140 Malkajgiri"
+      },
+      {
+        "station": "Asifnagar",
+        "rain_mm": 195,
+        "ward_name_full": "Ward 72 Asif Nagar"
+      },
+      {
+        "station": "Kukatpally",
+        "rain_mm": 191,
+        "ward_name_full": "Ward 121 Kukatpally"
+      },
+      {
+        "station": "Khairatabad",
+        "rain_mm": 187,
+        "ward_name_full": "Ward 91 Khairatabad"
+      },
+      {
+        "station": "Quthbullapur",
+        "rain_mm": 182,
+        "ward_name_full": "Ward 131 Quthbullapur"
+      },
+      {
+        "station": "Serilingampally",
+        "rain_mm": 177,
+        "ward_name_full": "Ward 106 Serilingampally"
+      },
+      {
+        "station": "Ameerpet",
+        "rain_mm": 168,
+        "ward_name_full": "Ward 98 Ameerpet"
+      },
+      {
+        "station": "Shaikpet",
+        "rain_mm": 145,
+        "ward_name_full": "Ward 94 Shaikpet"
+      },
+      {
+        "station": "Himayatnagar",
+        "rain_mm": 111,
+        "ward_name_full": "Ward 79 Himayath Nagar"
+      }
+    ],
+    "interpolation": "inverse-distance weighting, power 2.0",
+    "leave_one_station_out": {
+      "stations": 14,
+      "mae_mm": 30.9,
+      "bias_mm": -3.2
+    },
+    "ward_min_mm": 111.0,
+    "ward_max_mm": 267.0
+  },
+  "truth": {
+    "definition": "wards named in any October 2020 flood report in datasets/labels/flood_reports.csv",
+    "n_wards": 145,
+    "n_flooded": 18,
+    "random_expected_hits_in_top_k": 2.2
+  },
+  "results": [
+    {
+      "method": "Digital twin (station rain + gated ML + physics)",
+      "roc_auc": 0.464,
+      "pr_auc": 0.183,
+      "hits_in_top_k": 4,
+      "k": 18,
+      "note": "The full system as the dashboard runs it."
+    },
+    {
+      "method": "Physics only (station rain, no ML)",
+      "roc_auc": 0.507,
+      "pr_auc": 0.142,
+      "hits_in_top_k": 2,
+      "k": 18,
+      "note": "Uses no flood labels at all: a fully independent test."
+    },
+    {
+      "method": "Digital twin with uniform rain",
+      "roc_auc": 0.483,
+      "pr_auc": 0.137,
+      "hits_in_top_k": 2,
+      "k": 18,
+      "note": "Same model, but every ward gets the city-average rain. Shows what the station data adds."
+    },
+    {
+      "method": "Rainfall amount only",
+      "roc_auc": 0.543,
+      "pr_auc": 0.231,
+      "hits_in_top_k": 4,
+      "k": 18,
+      "note": "Naive baseline: rank wards by how much rain fell."
+    },
+    {
+      "method": "ML susceptibility only (pooled)",
+      "roc_auc": 0.551,
+      "pr_auc": 0.172,
+      "hits_in_top_k": 3,
+      "k": 18,
+      "note": "Out-of-fold, but trained on labels that include other Oct 2020 wards."
+    }
+  ],
+  "susceptibility_source": {
+    "waterlogging": "Physics only: its model scores ROC-AUC 0.54, below the 0.65 bar. Neutral prior 0.5; ranking comes from the hazard model.",
+    "river": "ML model (cross-validated ROC-AUC 0.89, above the 0.65 bar)",
+    "lake_breach": "Physics only: its model scores ROC-AUC 0.54, below the 0.65 bar. Flat prior 0.4 where lakes sit upslope; the lake hazard does the work."
+  },
+  "wards": [
+    {
+      "ward_key": "w022-chaitanyapuri",
+      "ward_name": "Chaitanyapuri",
+      "zone": "East Zone",
+      "rain_mm": 242.4,
+      "risk": 0.6994,
+      "hazard": 0.9782,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w019-saroornagar",
+      "ward_name": "Saroornagar",
+      "zone": "East Zone",
+      "rain_mm": 267.0,
+      "risk": 0.6992,
+      "hazard": 0.9779,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w023-gaddiannaram",
+      "ward_name": "Gaddiannaram",
+      "zone": "East Zone",
+      "rain_mm": 258.5,
+      "risk": 0.6974,
+      "hazard": 0.9727,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w010-uppal",
+      "ward_name": "Uppal",
+      "zone": "East Zone",
+      "rain_mm": 248.0,
+      "risk": 0.6967,
+      "hazard": 0.9709,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w020-rk-puram",
+      "ward_name": "RK Puram",
+      "zone": "East Zone",
+      "rain_mm": 256.8,
+      "risk": 0.6966,
+      "hazard": 0.9705,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w009-ramanthapur",
+      "ward_name": "Ramanthapur",
+      "zone": "East Zone",
+      "rain_mm": 229.4,
+      "risk": 0.6959,
+      "hazard": 0.9786,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w018-lingojiguda",
+      "ward_name": "Lingojiguda",
+      "zone": "East Zone",
+      "rain_mm": 254.2,
+      "risk": 0.6957,
+      "hazard": 0.968,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w021-kothapet",
+      "ward_name": "Kothapet",
+      "zone": "East Zone",
+      "rain_mm": 247.9,
+      "risk": 0.6944,
+      "hazard": 0.9645,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w017-champapet",
+      "ward_name": "Champapet",
+      "zone": "East Zone",
+      "rain_mm": 223.4,
+      "risk": 0.6929,
+      "hazard": 0.9601,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w008-habsiguda",
+      "ward_name": "Habsiguda",
+      "zone": "East Zone",
+      "rain_mm": 225.3,
+      "risk": 0.6918,
+      "hazard": 0.9572,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w038-is-sadan",
+      "ward_name": "IS Sadan",
+      "zone": "South Zone",
+      "rain_mm": 230.2,
+      "risk": 0.6882,
+      "hazard": 0.9473,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w007-chilka-nagar",
+      "ward_name": "Chilka Nagar",
+      "zone": "East Zone",
+      "rain_mm": 232.4,
+      "risk": 0.6879,
+      "hazard": 0.9464,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w025-moosarambagh",
+      "ward_name": "Moosarambagh",
+      "zone": "South Zone",
+      "rain_mm": 224.6,
+      "risk": 0.6835,
+      "hazard": 0.9343,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w085-adikmet",
+      "ward_name": "Adikmet",
+      "zone": "Central Zone",
+      "rain_mm": 215.6,
+      "risk": 0.6817,
+      "hazard": 0.9294,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w024-saidabad",
+      "ward_name": "Saidabad",
+      "zone": "South Zone",
+      "rain_mm": 227.5,
+      "risk": 0.6771,
+      "hazard": 0.917,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w065-karwan",
+      "ward_name": "Karwan",
+      "zone": "Central Zone",
+      "rain_mm": 187.7,
+      "risk": 0.6758,
+      "hazard": 0.997,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w083-amberpet",
+      "ward_name": "Amberpet",
+      "zone": "Central Zone",
+      "rain_mm": 214.2,
+      "risk": 0.6749,
+      "hazard": 0.9111,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w146-boudha-nagar",
+      "ward_name": "Boudha Nagar",
+      "zone": "North Zone",
+      "rain_mm": 231.3,
+      "risk": 0.6738,
+      "hazard": 0.9081,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w056-kishanbagh",
+      "ward_name": "Kishanbagh",
+      "zone": "South Zone",
+      "rain_mm": 187.0,
+      "risk": 0.6724,
+      "hazard": 0.9943,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w050-begum-bazar",
+      "ward_name": "Begum Bazar",
+      "zone": "Central Zone",
+      "rain_mm": 176.6,
+      "risk": 0.6702,
+      "hazard": 0.8983,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w084-bagh-amberpet",
+      "ward_name": "Bagh Amberpet",
+      "zone": "Central Zone",
+      "rain_mm": 208.7,
+      "risk": 0.6701,
+      "hazard": 0.8981,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w006-nacharam",
+      "ward_name": "Nacharam",
+      "zone": "East Zone",
+      "rain_mm": 216.2,
+      "risk": 0.67,
+      "hazard": 0.8978,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w081-nallakunta",
+      "ward_name": "Nallakunta",
+      "zone": "Central Zone",
+      "rain_mm": 187.1,
+      "risk": 0.6699,
+      "hazard": 0.8976,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w082-golnaka",
+      "ward_name": "Golnaka",
+      "zone": "Central Zone",
+      "rain_mm": 186.6,
+      "risk": 0.6687,
+      "hazard": 0.8942,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w005-mallapur",
+      "ward_name": "Mallapur",
+      "zone": "East Zone",
+      "rain_mm": 210.9,
+      "risk": 0.6685,
+      "hazard": 0.8938,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w086-musheerabad",
+      "ward_name": "Musheerabad",
+      "zone": "Central Zone",
+      "rain_mm": 245.0,
+      "risk": 0.6682,
+      "hazard": 0.8931,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w012-mansoorabad",
+      "ward_name": "Mansoorabad",
+      "zone": "East Zone",
+      "rain_mm": 224.9,
+      "risk": 0.6674,
+      "hazard": 0.8909,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w027-akbarbagh",
+      "ward_name": "Akbarbagh",
+      "zone": "South Zone",
+      "rain_mm": 205.5,
+      "risk": 0.6665,
+      "hazard": 0.8885,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w055-ramnaspura",
+      "ward_name": "Ramnaspura",
+      "zone": "South Zone",
+      "rain_mm": 187.3,
+      "risk": 0.6635,
+      "hazard": 0.9956,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w037-kurmaguda",
+      "ward_name": "Kurmaguda",
+      "zone": "South Zone",
+      "rain_mm": 204.8,
+      "risk": 0.663,
+      "hazard": 0.8791,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w053-doodh-bowli",
+      "ward_name": "Doodh Bowli",
+      "zone": "South Zone",
+      "rain_mm": 186.8,
+      "risk": 0.6621,
+      "hazard": 0.9911,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w052-puranapool",
+      "ward_name": "Puranapool",
+      "zone": "South Zone",
+      "rain_mm": 185.5,
+      "risk": 0.6612,
+      "hazard": 0.9911,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w087-ramnagar",
+      "ward_name": "Ramnagar",
+      "zone": "Central Zone",
+      "rain_mm": 194.6,
+      "risk": 0.6611,
+      "hazard": 1.0,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w014-bn-reddy-nagar",
+      "ward_name": "BN Reddy Nagar",
+      "zone": "East Zone",
+      "rain_mm": 223.2,
+      "risk": 0.6585,
+      "hazard": 0.8673,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w049-ghansi-bazar",
+      "ward_name": "Ghansi Bazar",
+      "zone": "South Zone",
+      "rain_mm": 184.7,
+      "risk": 0.6583,
+      "hazard": 0.9914,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w091-khairatabad",
+      "ward_name": "Khairatabad",
+      "zone": "Central Zone",
+      "rain_mm": 187.0,
+      "risk": 0.6564,
+      "hazard": 0.8616,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w032-patthergatti",
+      "ward_name": "Patthergatti",
+      "zone": "South Zone",
+      "rain_mm": 184.2,
+      "risk": 0.6561,
+      "hazard": 0.8609,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w030-dabeerpura",
+      "ward_name": "Dabeerpura",
+      "zone": "South Zone",
+      "rain_mm": 179.4,
+      "risk": 0.6551,
+      "hazard": 0.8584,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w062-ziaguda",
+      "ward_name": "Ziaguda",
+      "zone": "Central Zone",
+      "rain_mm": 188.2,
+      "risk": 0.6545,
+      "hazard": 0.9948,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w090-kavadiguda",
+      "ward_name": "Kavadiguda",
+      "zone": "Central Zone",
+      "rain_mm": 177.5,
+      "risk": 0.6544,
+      "hazard": 1.0,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w015-vanasthalipuram",
+      "ward_name": "Vanasthalipuram",
+      "zone": "East Zone",
+      "rain_mm": 234.7,
+      "risk": 0.6544,
+      "hazard": 0.8566,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w037-rein-bazar",
+      "ward_name": "Rein Bazar",
+      "zone": "South Zone",
+      "rain_mm": 194.2,
+      "risk": 0.6543,
+      "hazard": 0.8563,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w039-santhosh-nagar",
+      "ward_name": "Santhosh Nagar",
+      "zone": "South Zone",
+      "rain_mm": 211.1,
+      "risk": 0.6543,
+      "hazard": 0.8563,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w036-lalithabagh",
+      "ward_name": "Lalithabagh",
+      "zone": "South Zone",
+      "rain_mm": 199.4,
+      "risk": 0.6541,
+      "hazard": 0.8558,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w016-hasthinapuram",
+      "ward_name": "Hasthinapuram",
+      "zone": "East Zone",
+      "rain_mm": 233.1,
+      "risk": 0.6536,
+      "hazard": 0.901,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w001-kapra",
+      "ward_name": "Kapra",
+      "zone": "East Zone",
+      "rain_mm": 211.0,
+      "risk": 0.6532,
+      "hazard": 0.8534,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w061-attapur",
+      "ward_name": "Attapur",
+      "zone": "South Zone",
+      "rain_mm": 184.7,
+      "risk": 0.6531,
+      "hazard": 0.853,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w034-talab-chanchalam",
+      "ward_name": "Talab Chanchalam",
+      "zone": "South Zone",
+      "rain_mm": 194.5,
+      "risk": 0.6508,
+      "hazard": 0.8471,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w076-mallepally",
+      "ward_name": "Mallepally",
+      "zone": "Central Zone",
+      "rain_mm": 183.1,
+      "risk": 0.6493,
+      "hazard": 0.8432,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w028-azampura",
+      "ward_name": "Azampura",
+      "zone": "South Zone",
+      "rain_mm": 178.1,
+      "risk": 0.6478,
+      "hazard": 0.8393,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w088-bholakpur",
+      "ward_name": "Bholakpur",
+      "zone": "Central Zone",
+      "rain_mm": 210.8,
+      "risk": 0.647,
+      "hazard": 0.8373,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w148-ramgopalpet",
+      "ward_name": "Ramgopalpet",
+      "zone": "North Zone",
+      "rain_mm": 193.9,
+      "risk": 0.6459,
+      "hazard": 0.8343,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w026-old-malakpet",
+      "ward_name": "Old Malakpet",
+      "zone": "South Zone",
+      "rain_mm": 186.0,
+      "risk": 0.6444,
+      "hazard": 0.8304,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w051-goshamahal",
+      "ward_name": "Goshamahal",
+      "zone": "Central Zone",
+      "rain_mm": 184.5,
+      "risk": 0.6442,
+      "hazard": 0.8301,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w133-macha-bolarum",
+      "ward_name": "Macha Bolarum",
+      "zone": "North Zone",
+      "rain_mm": 202.5,
+      "risk": 0.6428,
+      "hazard": 0.8264,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w063-mangalhat",
+      "ward_name": "Mangalhat",
+      "zone": "Central Zone",
+      "rain_mm": 186.9,
+      "risk": 0.6412,
+      "hazard": 0.9925,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w073-vijay-nagar-colony",
+      "ward_name": "Vijay Nagar Colony",
+      "zone": "Central Zone",
+      "rain_mm": 188.1,
+      "risk": 0.6389,
+      "hazard": 0.8165,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w140-malkajgiri",
+      "ward_name": "Malkajgiri",
+      "zone": "North Zone",
+      "rain_mm": 200.0,
+      "risk": 0.6378,
+      "hazard": 0.8137,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w029-chawni",
+      "ward_name": "Chawni",
+      "zone": "South Zone",
+      "rain_mm": 191.7,
+      "risk": 0.6371,
+      "hazard": 0.8117,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w124-alwyn-colony",
+      "ward_name": "Alwyn Colony",
+      "zone": "West Zone",
+      "rain_mm": 190.4,
+      "risk": 0.6351,
+      "hazard": 0.9849,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w071-gudimalkapur",
+      "ward_name": "Gudimalkapur",
+      "zone": "Central Zone",
+      "rain_mm": 185.2,
+      "risk": 0.6334,
+      "hazard": 0.8024,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w118-fateh-nagar",
+      "ward_name": "Fateh Nagar",
+      "zone": "West Zone",
+      "rain_mm": 191.7,
+      "risk": 0.6334,
+      "hazard": 0.841,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w089-gandhinagar",
+      "ward_name": "Gandhinagar",
+      "zone": "Central Zone",
+      "rain_mm": 166.2,
+      "risk": 0.6325,
+      "hazard": 1.0,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w112-ramachandrapuram",
+      "ward_name": "Ramachandrapuram",
+      "zone": "West Zone",
+      "rain_mm": 183.6,
+      "risk": 0.6324,
+      "hazard": 0.9998,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w134-alwal",
+      "ward_name": "Alwal",
+      "zone": "North Zone",
+      "rain_mm": 196.8,
+      "risk": 0.6309,
+      "hazard": 0.796,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w040-riyasat-nagar",
+      "ward_name": "Riyasat Nagar",
+      "zone": "South Zone",
+      "rain_mm": 204.8,
+      "risk": 0.6303,
+      "hazard": 0.7945,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w131-quthbullapur",
+      "ward_name": "Quthbullapur",
+      "zone": "North Zone",
+      "rain_mm": 182.0,
+      "risk": 0.6295,
+      "hazard": 0.9907,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w115-balaji-nagar",
+      "ward_name": "Balaji Nagar",
+      "zone": "West Zone",
+      "rain_mm": 190.1,
+      "risk": 0.6292,
+      "hazard": 0.9879,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w110-chandanagar",
+      "ward_name": "Chandanagar",
+      "zone": "West Zone",
+      "rain_mm": 182.0,
+      "risk": 0.6289,
+      "hazard": 0.9887,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w123-hydernagar",
+      "ward_name": "Hydernagar",
+      "zone": "West Zone",
+      "rain_mm": 188.2,
+      "risk": 0.6284,
+      "hazard": 0.7898,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w121-kukatpally",
+      "ward_name": "Kukatpally",
+      "zone": "West Zone",
+      "rain_mm": 191.0,
+      "risk": 0.6279,
+      "hazard": 0.9594,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w143-tarnaka",
+      "ward_name": "Tarnaka",
+      "zone": "North Zone",
+      "rain_mm": 209.3,
+      "risk": 0.6277,
+      "hazard": 0.788,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w077-jambagh",
+      "ward_name": "Jambagh",
+      "zone": "Central Zone",
+      "rain_mm": 164.5,
+      "risk": 0.6273,
+      "hazard": 0.7871,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w147-bansilapet",
+      "ward_name": "Bansilapet",
+      "zone": "North Zone",
+      "rain_mm": 220.3,
+      "risk": 0.6272,
+      "hazard": 0.7867,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w042-barkas",
+      "ward_name": "Barkas",
+      "zone": "South Zone",
+      "rain_mm": 197.7,
+      "risk": 0.6264,
+      "hazard": 0.981,
+      "dominant": "lake_breach",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w058-shastripuram",
+      "ward_name": "Shastripuram",
+      "zone": "South Zone",
+      "rain_mm": 190.8,
+      "risk": 0.6259,
+      "hazard": 0.9794,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w125-gajularamaram",
+      "ward_name": "Gajularamaram",
+      "zone": "North Zone",
+      "rain_mm": 190.0,
+      "risk": 0.6255,
+      "hazard": 0.7826,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w116-allapur",
+      "ward_name": "Allapur",
+      "zone": "West Zone",
+      "rain_mm": 184.9,
+      "risk": 0.6245,
+      "hazard": 0.7799,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w107-madhapur",
+      "ward_name": "Madhapur",
+      "zone": "West Zone",
+      "rain_mm": 182.6,
+      "risk": 0.6243,
+      "hazard": 0.7794,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w145-seethaphalmandi",
+      "ward_name": "Seethaphalmandi",
+      "zone": "North Zone",
+      "rain_mm": 222.6,
+      "risk": 0.6234,
+      "hazard": 0.7773,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w129-suraram",
+      "ward_name": "Suraram",
+      "zone": "North Zone",
+      "rain_mm": 190.2,
+      "risk": 0.6233,
+      "hazard": 0.9036,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w059-mailardevpally",
+      "ward_name": "Mailardevpally",
+      "zone": "South Zone",
+      "rain_mm": 190.1,
+      "risk": 0.6221,
+      "hazard": 0.9674,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w126-jagathgirigutta",
+      "ward_name": "Jagathgirigutta",
+      "zone": "North Zone",
+      "rain_mm": 191.0,
+      "risk": 0.6218,
+      "hazard": 0.9666,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w144-mettuguda",
+      "ward_name": "Mettuguda",
+      "zone": "North Zone",
+      "rain_mm": 212.6,
+      "risk": 0.62,
+      "hazard": 0.7688,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w132-jeedimetla",
+      "ward_name": "Jeedimetla",
+      "zone": "North Zone",
+      "rain_mm": 188.5,
+      "risk": 0.6199,
+      "hazard": 0.7685,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w109-hafeezpet",
+      "ward_name": "Hafeezpet",
+      "zone": "West Zone",
+      "rain_mm": 180.2,
+      "risk": 0.6189,
+      "hazard": 0.7711,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w108-miyapur",
+      "ward_name": "Miyapur",
+      "zone": "West Zone",
+      "rain_mm": 184.9,
+      "risk": 0.6189,
+      "hazard": 0.7661,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w033-moghalpura",
+      "ward_name": "Moghalpura",
+      "zone": "South Zone",
+      "rain_mm": 189.2,
+      "risk": 0.6167,
+      "hazard": 0.7607,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w100-sanath-nagar",
+      "ward_name": "Sanath Nagar",
+      "zone": "Central Zone",
+      "rain_mm": 181.2,
+      "risk": 0.6156,
+      "hazard": 0.7579,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w044-uppuguda",
+      "ward_name": "Uppuguda",
+      "zone": "South Zone",
+      "rain_mm": 199.1,
+      "risk": 0.6144,
+      "hazard": 0.7549,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w057-suleman-nagar",
+      "ward_name": "Suleman Nagar",
+      "zone": "South Zone",
+      "rain_mm": 186.2,
+      "risk": 0.6133,
+      "hazard": 0.7523,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w149-begumpet",
+      "ward_name": "Begumpet",
+      "zone": "North Zone",
+      "rain_mm": 178.3,
+      "risk": 0.613,
+      "hazard": 0.7516,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w130-subash-nagar",
+      "ward_name": "Subash Nagar",
+      "zone": "North Zone",
+      "rain_mm": 190.0,
+      "risk": 0.6122,
+      "hazard": 0.9371,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w139-east-anand-bagh",
+      "ward_name": "East Anand Bagh",
+      "zone": "North Zone",
+      "rain_mm": 204.8,
+      "risk": 0.6118,
+      "hazard": 0.7485,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w002-dr-a-s-rao-nagar",
+      "ward_name": "Dr A S Rao Nagar",
+      "zone": "East Zone",
+      "rain_mm": 208.3,
+      "risk": 0.6117,
+      "hazard": 0.7484,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w142-addagutta",
+      "ward_name": "Addagutta",
+      "zone": "North Zone",
+      "rain_mm": 206.3,
+      "risk": 0.6112,
+      "hazard": 0.7472,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w120-balanagar",
+      "ward_name": "Balanagar",
+      "zone": "West Zone",
+      "rain_mm": 208.0,
+      "risk": 0.6108,
+      "hazard": 0.8766,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w122-vivekananda-nagar-colony",
+      "ward_name": "Vivekananda Nagar Colony",
+      "zone": "West Zone",
+      "rain_mm": 190.7,
+      "risk": 0.6098,
+      "hazard": 0.9295,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w102-rahmath-nagar",
+      "ward_name": "Rahmath Nagar",
+      "zone": "Central Zone",
+      "rain_mm": 180.9,
+      "risk": 0.6092,
+      "hazard": 0.7422,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w106-serilingampally",
+      "ward_name": "Serilingampally",
+      "zone": "West Zone",
+      "rain_mm": 177.0,
+      "risk": 0.6084,
+      "hazard": 0.7854,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w150-monda-market",
+      "ward_name": "Monda Market",
+      "zone": "North Zone",
+      "rain_mm": 202.7,
+      "risk": 0.608,
+      "hazard": 0.7394,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w035-gowlipura",
+      "ward_name": "Gowlipura",
+      "zone": "South Zone",
+      "rain_mm": 194.4,
+      "risk": 0.6063,
+      "hazard": 0.7351,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w060-rajendra-nagar",
+      "ward_name": "Rajendra Nagar",
+      "zone": "South Zone",
+      "rain_mm": 184.4,
+      "risk": 0.6054,
+      "hazard": 0.9164,
+      "dominant": "lake_breach",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w136-neredmet",
+      "ward_name": "Neredmet",
+      "zone": "North Zone",
+      "rain_mm": 206.1,
+      "risk": 0.6015,
+      "hazard": 0.7236,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w064-dattatreya-nagar",
+      "ward_name": "Dattatreya Nagar",
+      "zone": "Central Zone",
+      "rain_mm": 190.9,
+      "risk": 0.601,
+      "hazard": 0.7224,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w048-shalibanda",
+      "ward_name": "Shalibanda",
+      "zone": "South Zone",
+      "rain_mm": 190.9,
+      "risk": 0.6008,
+      "hazard": 0.7222,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w054-jahanuma",
+      "ward_name": "Jahanuma",
+      "zone": "South Zone",
+      "rain_mm": 189.1,
+      "risk": 0.6007,
+      "hazard": 0.7217,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w099-vengal-rao-nagar",
+      "ward_name": "Vengal Rao Nagar",
+      "zone": "Central Zone",
+      "rain_mm": 177.0,
+      "risk": 0.6004,
+      "hazard": 0.7209,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w045-jangammet",
+      "ward_name": "Jangammet",
+      "zone": "South Zone",
+      "rain_mm": 194.0,
+      "risk": 0.6,
+      "hazard": 0.7222,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w041-kanchanbagh",
+      "ward_name": "Kanchanbagh",
+      "zone": "South Zone",
+      "rain_mm": 208.3,
+      "risk": 0.5981,
+      "hazard": 0.7825,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w138-moula-ali",
+      "ward_name": "Moula Ali",
+      "zone": "North Zone",
+      "rain_mm": 204.8,
+      "risk": 0.5978,
+      "hazard": 0.7148,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w141-gautham-nagar",
+      "ward_name": "Gautham Nagar",
+      "zone": "North Zone",
+      "rain_mm": 201.3,
+      "risk": 0.5976,
+      "hazard": 0.7142,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w111-bharati-nagar",
+      "ward_name": "Bharati Nagar",
+      "zone": "West Zone",
+      "rain_mm": 181.3,
+      "risk": 0.5964,
+      "hazard": 0.8893,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w047-nawab-saheb-kunta",
+      "ward_name": "Nawab Saheb Kunta",
+      "zone": "South Zone",
+      "rain_mm": 191.2,
+      "risk": 0.5954,
+      "hazard": 0.7091,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w043-chandrayangutta",
+      "ward_name": "Chandrayangutta",
+      "zone": "South Zone",
+      "rain_mm": 197.7,
+      "risk": 0.5941,
+      "hazard": 0.8823,
+      "dominant": "lake_breach",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w070-mehdipatnam",
+      "ward_name": "Mehdipatnam",
+      "zone": "Central Zone",
+      "rain_mm": 189.4,
+      "risk": 0.5938,
+      "hazard": 0.7053,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w080-kachiguda",
+      "ward_name": "Kachiguda",
+      "zone": "Central Zone",
+      "rain_mm": 147.4,
+      "risk": 0.5925,
+      "hazard": 0.7022,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w072-asif-nagar",
+      "ward_name": "Asif Nagar",
+      "zone": "Central Zone",
+      "rain_mm": 195.0,
+      "risk": 0.5917,
+      "hazard": 0.7002,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w137-vinayak-nagar",
+      "ward_name": "Vinayak Nagar",
+      "zone": "North Zone",
+      "rain_mm": 201.7,
+      "risk": 0.59,
+      "hazard": 0.8048,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w066-langar-houz",
+      "ward_name": "Langar Houz",
+      "zone": "Central Zone",
+      "rain_mm": 164.0,
+      "risk": 0.5881,
+      "hazard": 0.8646,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w117-moosapet",
+      "ward_name": "Moosapet",
+      "zone": "West Zone",
+      "rain_mm": 188.2,
+      "risk": 0.5856,
+      "hazard": 0.6859,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w135-venkatapuram",
+      "ward_name": "Venkatapuram",
+      "zone": "North Zone",
+      "rain_mm": 194.4,
+      "risk": 0.5845,
+      "hazard": 0.6832,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w105-gachibowli",
+      "ward_name": "Gachibowli",
+      "zone": "West Zone",
+      "rain_mm": 179.9,
+      "risk": 0.5843,
+      "hazard": 0.8535,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w114-kphb-colony",
+      "ward_name": "KPHB Colony",
+      "zone": "West Zone",
+      "rain_mm": 187.3,
+      "risk": 0.5818,
+      "hazard": 0.7056,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w075-red-hills",
+      "ward_name": "Red Hills",
+      "zone": "Central Zone",
+      "rain_mm": 171.8,
+      "risk": 0.5803,
+      "hazard": 0.6736,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w101-erragadda",
+      "ward_name": "Erragadda",
+      "zone": "Central Zone",
+      "rain_mm": 184.0,
+      "risk": 0.5769,
+      "hazard": 0.6656,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w046-falaknuma",
+      "ward_name": "Falaknuma",
+      "zone": "South Zone",
+      "rain_mm": 193.3,
+      "risk": 0.5755,
+      "hazard": 0.6625,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w127-rangareddy-nagar",
+      "ward_name": "Rangareddy Nagar",
+      "zone": "North Zone",
+      "rain_mm": 195.6,
+      "risk": 0.5727,
+      "hazard": 0.656,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w128-chintal",
+      "ward_name": "Chintal",
+      "zone": "North Zone",
+      "rain_mm": 190.6,
+      "risk": 0.5724,
+      "hazard": 0.8191,
+      "dominant": "lake_breach",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w097-somajiguda",
+      "ward_name": "Somajiguda",
+      "zone": "Central Zone",
+      "rain_mm": 177.6,
+      "risk": 0.571,
+      "hazard": 0.652,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w119-old-bowenpally",
+      "ward_name": "Old Bowenpally",
+      "zone": "West Zone",
+      "rain_mm": 191.6,
+      "risk": 0.5707,
+      "hazard": 0.6513,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w104-kondapur",
+      "ward_name": "Kondapur",
+      "zone": "West Zone",
+      "rain_mm": 179.4,
+      "risk": 0.5701,
+      "hazard": 0.6909,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w067-golconda",
+      "ward_name": "Golconda",
+      "zone": "Central Zone",
+      "rain_mm": 172.0,
+      "risk": 0.5673,
+      "hazard": 0.6436,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w068-tolichowki",
+      "ward_name": "Tolichowki",
+      "zone": "Central Zone",
+      "rain_mm": 154.9,
+      "risk": 0.5656,
+      "hazard": 0.6398,
+      "dominant": "waterlogging",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w069-nanal-nagar",
+      "ward_name": "Nanal Nagar",
+      "zone": "Central Zone",
+      "rain_mm": 179.1,
+      "risk": 0.5651,
+      "hazard": 0.6387,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w074-ahmed-nagar",
+      "ward_name": "Ahmed Nagar",
+      "zone": "Central Zone",
+      "rain_mm": 183.2,
+      "risk": 0.5619,
+      "hazard": 0.6314,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w093-banjara-hills",
+      "ward_name": "Banjara Hills",
+      "zone": "Central Zone",
+      "rain_mm": 178.8,
+      "risk": 0.5586,
+      "hazard": 0.624,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w094-shaikpet",
+      "ward_name": "Shaikpet",
+      "zone": "Central Zone",
+      "rain_mm": 145.0,
+      "risk": 0.5548,
+      "hazard": 0.7695,
+      "dominant": "lake_breach",
+      "reported_flooded": 1
+    },
+    {
+      "ward_key": "w078-gunfoundry",
+      "ward_name": "Gunfoundry",
+      "zone": "Central Zone",
+      "rain_mm": 145.6,
+      "risk": 0.5515,
+      "hazard": 0.6084,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w098-ameerpet",
+      "ward_name": "Ameerpet",
+      "zone": "Central Zone",
+      "rain_mm": 168.0,
+      "risk": 0.5448,
+      "hazard": 0.6156,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w103-borabanda",
+      "ward_name": "Borabanda",
+      "zone": "Central Zone",
+      "rain_mm": 183.1,
+      "risk": 0.5441,
+      "hazard": 0.5921,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w096-yousufguda",
+      "ward_name": "Yousufguda",
+      "zone": "Central Zone",
+      "rain_mm": 178.0,
+      "risk": 0.5436,
+      "hazard": 0.591,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w095-jubilee-hills",
+      "ward_name": "Jubilee Hills",
+      "zone": "Central Zone",
+      "rain_mm": 172.2,
+      "risk": 0.5395,
+      "hazard": 0.5821,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w092-venkateshwara-colony",
+      "ward_name": "Venkateshwara Colony",
+      "zone": "Central Zone",
+      "rain_mm": 175.3,
+      "risk": 0.5389,
+      "hazard": 0.5809,
+      "dominant": "waterlogging",
+      "reported_flooded": 0
+    },
+    {
+      "ward_key": "w079-himayath-nagar",
+      "ward_name": "Himayath Nagar",
+      "zone": "Central Zone",
+      "rain_mm": 111.0,
+      "risk": 0.3938,
+      "hazard": 0.3876,
+      "dominant": "lake_breach",
+      "reported_flooded": 1
+    }
+  ],
+  "caveats": [
+    "Station locations are approximated by the representative point of the ward they are named after; stations not named after a ward (e.g. Hayathnagar, Charminar, Secunderabad) are left out.",
+    "The TSDPS figures cover rain until 11 pm on 13 Oct; overnight totals were higher in places.",
+    "Reported-flooded wards come from news and agency reports, so some flooded wards are missing."
+  ]
+}

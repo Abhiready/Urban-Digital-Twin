@@ -1,0 +1,290 @@
+{
+  "source": "ERA5 reanalysis via Open-Meteo",
+  "source_hourly": "ERA5 reanalysis via Open-Meteo",
+  "period": [
+    1991,
+    2025
+  ],
+  "annual": [
+    {
+      "year": 1991,
+      "total_mm": 632.7,
+      "max_1day_mm": 64.4
+    },
+    {
+      "year": 1992,
+      "total_mm": 523.4,
+      "max_1day_mm": 56.8
+    },
+    {
+      "year": 1993,
+      "total_mm": 574.3,
+      "max_1day_mm": 20.2
+    },
+    {
+      "year": 1994,
+      "total_mm": 753.6,
+      "max_1day_mm": 66.1
+    },
+    {
+      "year": 1995,
+      "total_mm": 882.0,
+      "max_1day_mm": 56.4
+    },
+    {
+      "year": 1996,
+      "total_mm": 784.9,
+      "max_1day_mm": 36.0
+    },
+    {
+      "year": 1997,
+      "total_mm": 495.6,
+      "max_1day_mm": 42.1
+    },
+    {
+      "year": 1998,
+      "total_mm": 841.3,
+      "max_1day_mm": 77.0
+    },
+    {
+      "year": 1999,
+      "total_mm": 542.6,
+      "max_1day_mm": 26.4
+    },
+    {
+      "year": 2000,
+      "total_mm": 784.5,
+      "max_1day_mm": 128.0
+    },
+    {
+      "year": 2001,
+      "total_mm": 659.8,
+      "max_1day_mm": 36.4
+    },
+    {
+      "year": 2002,
+      "total_mm": 561.8,
+      "max_1day_mm": 47.4
+    },
+    {
+      "year": 2003,
+      "total_mm": 769.9,
+      "max_1day_mm": 45.9
+    },
+    {
+      "year": 2004,
+      "total_mm": 667.1,
+      "max_1day_mm": 45.0
+    },
+    {
+      "year": 2005,
+      "total_mm": 908.2,
+      "max_1day_mm": 86.2
+    },
+    {
+      "year": 2006,
+      "total_mm": 753.0,
+      "max_1day_mm": 49.0
+    },
+    {
+      "year": 2007,
+      "total_mm": 768.2,
+      "max_1day_mm": 39.7
+    },
+    {
+      "year": 2008,
+      "total_mm": 814.6,
+      "max_1day_mm": 58.8
+    },
+    {
+      "year": 2009,
+      "total_mm": 667.4,
+      "max_1day_mm": 48.3
+    },
+    {
+      "year": 2010,
+      "total_mm": 1198.3,
+      "max_1day_mm": 68.3
+    },
+    {
+      "year": 2011,
+      "total_mm": 588.5,
+      "max_1day_mm": 76.2
+    },
+    {
+      "year": 2012,
+      "total_mm": 711.3,
+      "max_1day_mm": 44.0
+    },
+    {
+      "year": 2013,
+      "total_mm": 910.8,
+      "max_1day_mm": 52.5
+    },
+    {
+      "year": 2014,
+      "total_mm": 716.0,
+      "max_1day_mm": 77.2
+    },
+    {
+      "year": 2015,
+      "total_mm": 495.1,
+      "max_1day_mm": 31.8
+    },
+    {
+      "year": 2016,
+      "total_mm": 969.3,
+      "max_1day_mm": 46.1
+    },
+    {
+      "year": 2017,
+      "total_mm": 875.9,
+      "max_1day_mm": 51.7
+    },
+    {
+      "year": 2018,
+      "total_mm": 649.9,
+      "max_1day_mm": 47.9
+    },
+    {
+      "year": 2019,
+      "total_mm": 882.2,
+      "max_1day_mm": 34.6
+    },
+    {
+      "year": 2020,
+      "total_mm": 1042.4,
+      "max_1day_mm": 102.3
+    },
+    {
+      "year": 2021,
+      "total_mm": 774.2,
+      "max_1day_mm": 48.2
+    },
+    {
+      "year": 2022,
+      "total_mm": 1185.8,
+      "max_1day_mm": 80.8
+    },
+    {
+      "year": 2023,
+      "total_mm": 946.2,
+      "max_1day_mm": 137.3
+    },
+    {
+      "year": 2024,
+      "total_mm": 1228.6,
+      "max_1day_mm": 157.5
+    },
+    {
+      "year": 2025,
+      "total_mm": 1238.6,
+      "max_1day_mm": 106.4
+    }
+  ],
+  "monthly_climatology_mm": {
+    "1": 5.1,
+    "2": 2.7,
+    "3": 10.1,
+    "4": 15.3,
+    "5": 24.3,
+    "6": 108.2,
+    "7": 194.0,
+    "8": 168.0,
+    "9": 150.5,
+    "10": 92.8,
+    "11": 19.0,
+    "12": 4.1
+  },
+  "return_levels_1day_mm": {
+    "2": 57.487353789863306,
+    "5": 85.28374504654099,
+    "10": 103.6873747022706,
+    "25": 126.94040955936137,
+    "50": 144.1908391634906,
+    "100": 161.31389430323745
+  },
+  "top_days": [
+    {
+      "date": "2024-09-01",
+      "mm": 157.5
+    },
+    {
+      "date": "2023-09-04",
+      "mm": 137.3
+    },
+    {
+      "date": "2000-08-24",
+      "mm": 128.0
+    },
+    {
+      "date": "2025-09-11",
+      "mm": 106.4
+    },
+    {
+      "date": "2020-10-13",
+      "mm": 102.3
+    },
+    {
+      "date": "2023-07-27",
+      "mm": 100.7
+    },
+    {
+      "date": "2025-08-27",
+      "mm": 98.1
+    },
+    {
+      "date": "2005-09-21",
+      "mm": 86.2
+    },
+    {
+      "date": "2022-07-09",
+      "mm": 80.8
+    },
+    {
+      "date": "2014-10-26",
+      "mm": 77.2
+    }
+  ],
+  "zones": [
+    {
+      "zone": "Central Zone",
+      "rain_mean_annual_mm": 794.2,
+      "rain_p99_daily_mm": 41.5
+    },
+    {
+      "zone": "City",
+      "rain_mean_annual_mm": 794.2,
+      "rain_p99_daily_mm": 41.5
+    },
+    {
+      "zone": "East Zone",
+      "rain_mean_annual_mm": 794.2,
+      "rain_p99_daily_mm": 41.5
+    },
+    {
+      "zone": "North Zone",
+      "rain_mean_annual_mm": 794.2,
+      "rain_p99_daily_mm": 41.5
+    },
+    {
+      "zone": "South Zone",
+      "rain_mean_annual_mm": 757.1,
+      "rain_p99_daily_mm": 38.3
+    },
+    {
+      "zone": "West Zone",
+      "rain_mean_annual_mm": 848.5,
+      "rain_p99_daily_mm": 43.6
+    }
+  ],
+  "return_levels_1hour_mm": {
+    "2": 8.672849978758943,
+    "5": 11.766967581922454,
+    "10": 13.815542663272819,
+    "25": 16.40392270922626,
+    "50": 18.32413089047521,
+    "100": 20.230160555930517
+  },
+  "peak_hour_fraction_heavy_days": 0.108
+}
