@@ -98,6 +98,7 @@ Start the app in two terminals from the project root:
 
 ```powershell
 # Terminal 1: API on http://127.0.0.1:8000  (docs at /docs)
+.\backend\.venv\Scripts\Activate.ps1
 uvicorn backend.app.main:app --reload --reload-dir backend/app --reload-dir ml --host 127.0.0.1 --port 8000
 
 # Terminal 2: dashboard on http://localhost:5173
