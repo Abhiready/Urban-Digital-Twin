@@ -14,12 +14,13 @@ Everything is built from **real, public, cited data**: no synthetic datasets. On
 
 ## Highlights
 
-- **Separate models for separate causes.** River flooding, waterlogging and lake/tank breaches have different drivers, so each gets its own model. Pooling them hid the signal (ROC-AUC 0.59); separating them revealed a strong river-flood model (ROC-AUC 0.89).
+- **Separate models for separate causes.** River flooding, waterlogging and lake/tank breaches have different drivers, so each gets its own model. Pooling them hides the signal (ROC-AUC 0.61); separating them reveals a strong river-flood model (ROC-AUC 0.93).
 - **Strict, honest evaluation.** 145 wards is a small dataset, so every score comes from wards the model never trained on: 10× repeated cross-validation plus a test where a whole zone of the city is held out.
 - **ML only where it earns it.** The simulator uses an ML model only if its cross-validated ROC-AUC is at least 0.65. Elsewhere it uses the physics-based hazard model.
 - **Engineering grounded in a real source.** Drain capacity is calibrated to the Kirloskar Committee finding that Hyderabad's drainage is inadequate beyond 12 cm of rain a day.
 - **Validated against a real event.** An October 2020 hindcast runs the twin on observed station rainfall and compares it with the wards that actually flooded.
-- **Explainable.** Every ward shows its cited flood history and the factors that push its score up or down.
+- **Street-level proxies.** Seven features stand in for GHMC's unpublished drain map: road–nala crossings (culverts), distance to the nearest nala, buildings crowding nalas and lake shores, lakes per km², natural hollows and slope.
+- **Explainable, with a confidence level.** Every ward shows its cited flood history, a plain-English summary of what pushes its score up or down, and a High / Moderate / Low confidence badge based on measured model skill.
 
 ## Screenshots
 
@@ -38,18 +39,21 @@ Everything is built from **real, public, cited data**: no synthetic datasets. On
 
 | Flood type | Labelled wards | ROC-AUC (CV) | ROC-AUC, unseen zone | Used in simulator |
 |---|---|---|---|---|
-| River flooding (Musi) | 7 | **0.89 ± 0.12** | **0.85** | ML model |
-| Waterlogging & nala overflow | 34 | 0.54 ± 0.12 | 0.51 | Physics model |
-| Lake / tank breach | 15 | 0.54 ± 0.16 | 0.35 | Physics model |
-| All reports pooled | 47 | 0.59 ± 0.09 | 0.52 | Comparison only |
+| River flooding (Musi) | 9 | **0.93 ± 0.11** | **0.86** | ML model |
+| Waterlogging & nala overflow | 46 | 0.55 ± 0.08 | 0.55 | Physics model |
+| Lake / tank breach | 16 | 0.50 ± 0.15 | 0.40 | Physics model |
+| All reports pooled | 62 | 0.61 ± 0.09 | 0.60 | Comparison only |
 
-**October 2020 hindcast** (14 weather stations, 111–267 mm per ward; 18 wards reported flooded):
+**October 2020 hindcast** (14 weather stations, 111–267 mm per ward; 20 wards reported flooded):
 
-| Ranking | ROC-AUC | Reported wards in its top 18 |
+| Ranking | ROC-AUC | Reported wards in its top 20 |
 |---|---|---|
-| Digital twin (station rain + ML + physics) | 0.46 | 4 |
-| Physics only (no labels used) | 0.51 | 2 |
-| Random ranking | 0.50 | about 2.2 |
+| Digital twin (station rain + ML + physics) | **0.62** | 2 |
+| Physics only (no labels used) | 0.60 | 4 |
+| Rainfall amount only | 0.56 | 5 |
+| Random ranking | 0.50 | about 2.8 |
+
+**Capstone-II progress (Review 1).** Compared with Capstone-I: cited flood reports 67 → 82, labelled wards 47 → 62, ward features 14 → 21. Cross-validated ROC-AUC, Capstone-I → now: river 0.89 → 0.93, waterlogging 0.54 → 0.55, lake breach 0.54 → 0.50, pooled 0.59 → 0.61. The extra reports alone lowered three of the four scores; the new street-level features then raised every one. The hindcast twin moved from 0.46 to 0.62 and now ranks above physics-only.
 
 **What this shows.** River flooding is well explained by terrain and distance to the Musi. Waterlogging and tank breaches are driven by street-level drains and the condition of individual lake bunds, which ward-level public data cannot capture, and the October 2020 hindcast confirms it. Street-level drain and lake-bund data is the identified next step (Capstone-II).
 
@@ -64,13 +68,13 @@ Everything is built from **real, public, cited data**: no synthetic datasets. On
 | Station rainfall, 13 Oct 2020 | TSDPS weather stations (via Telangana Today); IMD (via The Watchers) | October 2020 hindcast |
 | Hyderabad rainfall 1901–2021 (optional) | IMD via OpenCity | Long-term trend, ERA5 check |
 | Telangana rainfall 2023–2025 (optional) | Telangana Open Data Portal | Recent observed extremes |
-| Flood reports 2016–2026 | 67 reports from 12 sources (RMSI, GHMC list, HYDRAA, Deccan Herald, Telangana Today, The Hindu/inkl, Siasat and others), **each row cited with its URL** | Training labels, tagged by flood cause |
+| Flood reports 2016–2026 | 82 reports covering 62 wards, from 13 sources (RMSI, GHMC list, HYDRAA, Deccan Herald, Telangana Today, The Hindu/inkl, Siasat and others), **each row cited with its URL** | Training labels, tagged by flood cause |
 
 Full details: [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) · Methods: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
 
 ## Tech stack
 
-**ML & data:** Python, pandas, GeoPandas, scikit-learn, XGBoost, SHAP · **Backend:** FastAPI, SQLite · **Frontend:** React, Vite, Leaflet, Chart.js · **Testing:** pytest (23 tests on the real outputs)
+**ML & data:** Python, pandas, GeoPandas, scikit-learn, XGBoost, SHAP · **Backend:** FastAPI, SQLite · **Frontend:** React, Vite, Leaflet, Chart.js · **Testing:** pytest (40 tests on the real outputs)
 
 ---
 
@@ -151,7 +155,7 @@ Urban-Digital-Twin/
 
 ## Next steps
 
-Street-level storm-drain network (GHMC GIS), geolocated HYDRAA waterlogging points, lake-bund condition data, the new 300-ward boundaries, and extending the same architecture to road-infrastructure risk.
+Official GHMC storm-drain network and geolocated HYDRAA waterlogging points, a best-fix recommender, PDF ward reports, a road-infrastructure risk layer, a live-rainfall forecast preset, and the new 300-ward boundaries.
 
 ## Acknowledgements
 
