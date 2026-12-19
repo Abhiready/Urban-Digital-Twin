@@ -88,9 +88,14 @@ export default function SimulateView({ wards }) {
         />
         <label className="field">
           <span>Peak hour intensity <b>{num(res?.params.peak_intensity_mm_hr_used, 0)} mm/hr</b></span>
-          <input type="range" min="5" max="150" step="1"
-            value={params.peak_intensity_mm_hr ?? res?.params.peak_intensity_mm_hr_used ?? 30}
+          <input type="range" min="1" max={Math.max(1, params.rain_24h_mm)} step="1" disabled={params.rain_24h_mm < 1}
+            value={Math.min(params.peak_intensity_mm_hr ?? res?.params.peak_intensity_mm_hr_used ?? 1, Math.max(1, params.rain_24h_mm))}
             onChange={(e) => set("peak_intensity_mm_hr")(Number(e.target.value))} />
+          <small className="hint">
+            {params.rain_24h_mm < 1
+              ? "Set the 24-hour rainfall first: the worst hour is part of the day's rain."
+              : "How much of the day's rain falls in the worst hour. A sharper burst overloads drains sooner."}
+          </small>
         </label>
         <label className="field">
           <span>Drains choked by silt and garbage <b>{params.drain_blockage_pct}%</b></span>
@@ -104,7 +109,7 @@ export default function SimulateView({ wards }) {
         </label>
         <label className="toggle">
           <input type="checkbox" checked={params.wet_antecedent} onChange={(e) => set("wet_antecedent")(e.target.checked)} />
-          <span>Lakes and ground already full from earlier rain</span>
+          <span>Lakes and ground already full from earlier rain <small className="hint">(more runoff once it rains)</small></span>
         </label>
         <label className="toggle">
           <input type="checkbox" checked={params.reservoir_release} onChange={(e) => set("reservoir_release")(e.target.checked)} />
@@ -151,10 +156,16 @@ export default function SimulateView({ wards }) {
         ) : s ? (
           <div className="panel">
             <h2>{s.wards_high_or_above} wards at high risk or worse</h2>
-            {s.wards_drain_overloaded === 0 && s.wards_high_or_above === 0 && (
+            {params.rain_24h_mm < 1 && !params.reservoir_release && (
+              <p className="caution small">
+                No rain in this scenario. Choked drains and saturated ground make flooding worse only once it rains:
+                set the 24-hour rainfall to see their effect.
+              </p>
+            )}
+            {params.rain_24h_mm >= 1 && s.wards_drain_overloaded === 0 && s.wards_high_or_above === 0 && (
               <p className="caution small">
                 The drains cope with this storm: the Kirloskar Committee found Hyderabad's network holds up to about 120 mm a day.
-                Raise the rainfall, or choke the drains with silt and garbage, to see where flooding starts.
+                Raise the rainfall or the peak-hour intensity, or choke the drains with silt and garbage, to see where flooding starts.
               </p>
             )}
             <div className="bands" role="img" aria-label="Wards per risk band">

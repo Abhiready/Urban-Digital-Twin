@@ -219,3 +219,19 @@ details.more > summary { cursor: pointer; padding: 10px 14px; font-family: var(-
 details.more[open] > summary { border-bottom: 1px solid var(--rule); }
 details.more > :not(summary) { margin-left: 14px; margin-right: 14px; }
 details.more .grid2 { margin-bottom: 14px; }
+
+.field .hint, .toggle .hint { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+input[type="range"]:disabled { opacity: .45; }
+
+.rail-foot p { margin: 0 0 6px; }
+.rail-foot b { color: #DCE7E3; font-weight: 600; }
+ol.steps { padding-left: 22px; line-height: 1.6; max-width: 820px; }
+ol.steps li { margin-bottom: 6px; }
+pre.formula { background: var(--sheet); border: 1px solid var(--rule); border-left: 3px solid var(--teal); padding: 12px 16px; border-radius: 6px; font-size: 14px; line-height: 1.6; overflow-x: auto; max-width: 820px; }
+
+
+.sources-card { max-width: 900px; margin: 10px 0 18px; }
+.src-list { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; font-size: 14px; }
+.src-list li { margin-bottom: 4px; }
+.src-list span { color: var(--muted); font-size: 13px; }
+.src-list span::before { content: "— "; }

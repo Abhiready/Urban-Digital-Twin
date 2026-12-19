@@ -100,7 +100,18 @@ FEATURES = [
     "imperviousness",
     "upstream_lake_ha_3km",
     "rain_p99_daily_mm",
+    # Capstone-II street-level proxies (ml/pipeline/street_features.py)
+    "culvert_density_per_km2",
+    "dist_nala_km",
+    "nala_encroach_frac",
+    "lake_encroach_frac",
+    "lake_density_per_km2",
+    "sink_frac",
+    "slope_mean_pct",
 ]
+
+# The Capstone-I feature set, kept so before/after comparisons stay reproducible.
+FEATURES_CAPSTONE1 = FEATURES[:14]
 
 # Flood mechanisms. Each gets its own susceptibility model when it has enough labelled wards.
 TARGETS = {
@@ -113,6 +124,13 @@ MIN_POSITIVE_WARDS = 6
 UPSTREAM_LAKE_RADIUS_KM = 3.0
 
 FEATURE_LABELS = {
+    "culvert_density_per_km2": "Road–nala crossings (culverts) per km²",
+    "dist_nala_km": "Distance to nearest nala (km)",
+    "nala_encroach_frac": "Built-up share along nalas (30 m)",
+    "lake_encroach_frac": "Built-up share around lake shores (50 m)",
+    "lake_density_per_km2": "Lakes per km²",
+    "sink_frac": "Share of ground in natural depressions",
+    "slope_mean_pct": "Mean terrain slope (%)",
     "elev_mean_m": "Mean elevation (m)",
     "rel_elev_m": "Elevation vs city median (m)",
     "elev_std_m": "Terrain relief (m, std)",

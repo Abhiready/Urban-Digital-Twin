@@ -18,6 +18,7 @@ from ml.pipeline import fetch_osm, fetch_rainfall
 from ml.pipeline.boundaries import load_wards
 from ml.pipeline.fetch_elevation import LAKES_OUT
 from ml.pipeline.fetch_elevation import OUT as ELEV_CSV
+from ml.pipeline.street_features import street_features
 from ml.pipeline.labels import ward_labels
 from ml.pipeline.observed_rainfall import load_imd_hyderabad, load_telangana_recent
 
@@ -202,11 +203,13 @@ def run() -> pd.DataFrame:
     rain, stats = rainfall_features_and_stats(wards)
     print("  lakes upslope of each ward ...")
     ups = upstream_lake_feature(wards, terr)
+    print("  street-level proxies (culverts, nala & lake encroachment, depressions, slope) ...")
+    street = street_features(wards)
     labels = ward_labels(wards)
 
     df = wards.drop(columns="geometry").merge(terr, on="ward_key", how="left") \
         .merge(osm, on="ward_key", how="left").merge(rain, on="ward_key", how="left") \
-        .merge(ups, on="ward_key", how="left").merge(labels, on="ward_key", how="left")
+        .merge(ups, on="ward_key", how="left").merge(street, on="ward_key", how="left").merge(labels, on="ward_key", how="left")
     df["imperviousness"] = imperviousness_index(df)
     df["dist_musi_km"] = df["dist_musi_km"].fillna(df["dist_musi_km"].max())
     df = df.round(4)

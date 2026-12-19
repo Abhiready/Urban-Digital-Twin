@@ -29,11 +29,19 @@ def model_skill(metrics: dict, target: str) -> float | None:
 
 
 def gated_susceptibility(df: pd.DataFrame, metrics: dict,
-                         urban_delta: Callable[[str], np.ndarray] | None = None) -> tuple[dict, dict]:
+                         urban_delta: Callable[[str], np.ndarray] | None = None,
+                         simulator: bool = False) -> tuple[dict, dict]:
     """Per-mechanism susceptibility arrays + a plain-language note on where each came from.
 
     df must contain susceptibility_<target> columns for trained targets.
     urban_delta(target) -> change in model probability under an urban-growth scenario (optional).
+
+    simulator=True (used by the storm simulator) lets risk span the full 0-1 scale:
+      * skilled ML models give *relative* susceptibility (the most flood-prone ward = 1.0), because with
+        rare floods (7 of 145 wards for the Musi) the raw probabilities stay low and would cap risk;
+      * physics-only mechanisms return NaN, meaning "no susceptibility evidence": combine() then uses the
+        storm hazard directly instead of halving it with a neutral 0.5 placeholder.
+    simulator=False keeps the original definition used by the October 2020 hindcast.
     """
     sus, source = {}, {}
     for m in MECHANISMS:
@@ -42,6 +50,8 @@ def gated_susceptibility(df: pd.DataFrame, metrics: dict,
             base = df[f"susceptibility_{m}"].to_numpy(dtype=float)
             if urban_delta is not None:
                 base = np.clip(base + urban_delta(m), 0, 1)
+            if simulator:
+                base = np.clip(base / max(float(np.nanmax(base)), 1e-9), 0, 1)
             sus[m] = base
             source[m] = f"ML susceptibility model (cross-validated ROC-AUC {skill:.2f}) combined with the physics hazard."
             continue
@@ -49,9 +59,9 @@ def gated_susceptibility(df: pd.DataFrame, metrics: dict,
                else "no model (too few labelled wards)")
         if m == "lake_breach":
             up = df["upstream_lake_ha_3km"].to_numpy(dtype=float) if "upstream_lake_ha_3km" in df else np.zeros(len(df))
-            sus[m] = np.where(up >= 1.0, LAKE_PRIOR, 0.0)
+            sus[m] = np.full(len(df), np.nan) if simulator else np.where(up >= 1.0, LAKE_PRIOR, 0.0)
             source[m] = f"Physics-based lake model: overtopping of lakes upslope of each ward ({why})."
         else:
-            sus[m] = np.full(len(df), C.NEUTRAL_PRIOR)
+            sus[m] = np.full(len(df), np.nan if simulator else C.NEUTRAL_PRIOR)
             source[m] = f"Physics-based drain model: runoff vs. Kirloskar-calibrated drain capacity ({why})."
     return sus, source

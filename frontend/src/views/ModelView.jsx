@@ -5,6 +5,7 @@ import "../charts";
 import TargetSwitch from "../components/TargetSwitch.jsx";
 import RiskMap from "../components/RiskMap.jsx";
 import Legend from "../components/Legend.jsx";
+import ProgressPanel from "../components/ProgressPanel.jsx";
 import { C, MECH, num, pct } from "../theme";
 
 const LINE_COLORS = [C.muted, C.teal, C.laterite, C.ochre];
@@ -65,6 +66,8 @@ export default function ModelView({ targets, wards }) {
         ROC-AUC: 0.5 is a coin flip, 1.0 is perfect. The simulator uses an ML model where its ROC-AUC reaches {targets.min_skill_roc_auc};
         drain- and lake-driven flooding is modelled with the physics-based hazard model.
       </p>
+
+      <ProgressPanel />
 
       <h2>Inside one model</h2>
       <TargetSwitch targets={targets} value={target} onChange={setTarget} />

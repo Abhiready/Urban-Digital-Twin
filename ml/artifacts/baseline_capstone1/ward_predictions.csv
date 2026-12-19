@@ -1,0 +1,146 @@
+ward_key,ward_name,zone,label_river,susceptibility_river,predicted_river,label_waterlogging,susceptibility_waterlogging,predicted_waterlogging,label_lake_breach,susceptibility_lake_breach,predicted_lake_breach,label_any,susceptibility_any,predicted_any
+w001-kapra,Kapra,East Zone,0,0.0008,0,1,0.3906,1,0,0.0117,0,1,0.1333,1
+w002-dr-a-s-rao-nagar,Dr A S Rao Nagar,East Zone,0,0.0005,0,0,0.2618,1,0,0.0052,0,0,0.1273,1
+w005-mallapur,Mallapur,East Zone,0,0.0037,0,0,0.5,1,0,0.0132,0,0,0.4696,1
+w006-nacharam,Nacharam,East Zone,0,0.0662,0,1,0.3576,1,1,0.0038,0,1,0.351,1
+w007-chilka-nagar,Chilka Nagar,East Zone,0,0.334,0,0,0.4665,1,0,0.0638,0,0,0.9092,1
+w008-habsiguda,Habsiguda,East Zone,0,0.0598,0,0,0.4237,1,0,0.005,0,0,0.4656,1
+w009-ramanthapur,Ramanthapur,East Zone,0,0.4659,1,0,0.3331,1,0,0.1079,0,0,0.4524,1
+w010-uppal,Uppal,East Zone,0,0.3052,0,1,0.2677,1,0,0.0357,0,1,0.4635,1
+w012-mansoorabad,Mansoorabad,East Zone,0,0.0203,0,0,0.3054,1,0,0.0661,0,0,0.5002,1
+w014-bn-reddy-nagar,BN Reddy Nagar,East Zone,0,0.0189,0,0,0.4295,1,0,0.1316,1,0,0.3991,1
+w015-vanasthalipuram,Vanasthalipuram,East Zone,0,0.0007,0,1,0.1792,1,0,0.025,0,1,0.0664,0
+w016-hasthinapuram,Hasthinapuram,East Zone,0,0.0326,0,0,0.2001,1,0,0.0243,0,0,0.2529,1
+w017-champapet,Champapet,East Zone,0,0.0422,0,0,0.2711,1,0,0.0235,0,0,0.2669,1
+w018-lingojiguda,Lingojiguda,East Zone,0,0.1321,0,0,0.3413,1,0,0.1501,1,0,0.575,1
+w019-saroornagar,Saroornagar,East Zone,0,0.1716,0,1,0.1853,1,1,0.008,0,1,0.4296,1
+w020-rk-puram,RK Puram,East Zone,0,0.0789,0,0,0.2641,1,0,0.0263,0,0,0.2922,1
+w021-kothapet,Kothapet,East Zone,0,0.2859,0,0,0.3774,1,0,0.012,0,0,0.6195,1
+w022-chaitanyapuri,Chaitanyapuri,East Zone,0,0.5397,1,0,0.3418,1,0,0.4971,1,0,0.7496,1
+w023-gaddiannaram,Gaddiannaram,East Zone,0,0.2374,0,0,0.2916,1,0,0.0367,0,0,0.2831,1
+w024-saidabad,Saidabad,South Zone,0,0.0644,0,0,0.2411,1,0,0.0089,0,0,0.1449,1
+w025-moosarambagh,Moosarambagh,South Zone,1,0.5196,1,0,0.4227,1,0,0.0299,0,1,0.6217,1
+w026-old-malakpet,Old Malakpet,South Zone,1,0.3591,1,1,0.2685,1,0,0.0172,0,1,0.6815,1
+w027-akbarbagh,Akbarbagh,South Zone,0,0.0258,0,0,0.108,0,0,0.0258,0,0,0.0494,0
+w028-azampura,Azampura,South Zone,0,0.2355,0,0,0.3776,1,0,0.0119,0,0,0.4482,1
+w029-chawni,Chawni,South Zone,0,0.014,0,0,0.0717,0,0,0.0448,0,0,0.0543,0
+w030-dabeerpura,Dabeerpura,South Zone,0,0.2395,0,0,0.4714,1,0,0.4006,1,0,0.8415,1
+w032-patthergatti,Patthergatti,South Zone,0,0.1301,0,0,0.2106,1,0,0.0052,0,0,0.1128,0
+w033-moghalpura,Moghalpura,South Zone,0,0.0012,0,0,0.077,0,0,0.0043,0,0,0.0097,0
+w034-talab-chanchalam,Talab Chanchalam,South Zone,0,0.0402,0,0,0.1399,0,0,0.3947,1,0,0.3703,1
+w035-gowlipura,Gowlipura,South Zone,0,0.0005,0,0,0.0763,0,0,0.0189,0,0,0.0418,0
+w036-lalithabagh,Lalithabagh,South Zone,0,0.0379,0,0,0.1292,0,1,0.1149,1,1,0.1578,1
+w037-rein-bazar,Rein Bazar,South Zone,0,0.0865,0,0,0.1342,0,0,0.1594,1,0,0.433,1
+w037-kurmaguda,Kurmaguda,South Zone,0,0.0083,0,0,0.2545,1,0,0.0077,0,0,0.155,1
+w038-is-sadan,IS Sadan,South Zone,0,0.222,0,0,0.3137,1,0,0.055,0,0,0.7115,1
+w039-santhosh-nagar,Santhosh Nagar,South Zone,0,0.0151,0,0,0.282,1,0,0.0059,0,0,0.3114,1
+w040-riyasat-nagar,Riyasat Nagar,South Zone,0,0.0037,0,0,0.0986,0,0,0.0638,0,0,0.1073,0
+w041-kanchanbagh,Kanchanbagh,South Zone,0,0.004,0,0,0.3448,1,1,0.0074,0,1,0.5407,1
+w042-barkas,Barkas,South Zone,0,0.0183,0,1,0.2896,1,1,0.35,1,1,0.6113,1
+w043-chandrayangutta,Chandrayangutta,South Zone,0,0.0117,0,1,0.2973,1,1,0.0067,0,1,0.2417,1
+w044-uppuguda,Uppuguda,South Zone,0,0.0267,0,0,0.1353,0,0,0.1906,1,0,0.6518,1
+w045-jangammet,Jangammet,South Zone,0,0.0117,0,0,0.1506,0,0,0.0478,0,0,0.1597,1
+w046-falaknuma,Falaknuma,South Zone,0,0.0178,0,1,0.1874,1,0,0.0101,0,1,0.2075,1
+w047-nawab-saheb-kunta,Nawab Saheb Kunta,South Zone,0,0.0043,0,0,0.1811,1,0,0.0034,0,0,0.0656,0
+w048-shalibanda,Shalibanda,South Zone,0,0.0065,0,0,0.1578,0,0,0.0619,0,0,0.1379,1
+w049-ghansi-bazar,Ghansi Bazar,South Zone,0,0.396,1,0,0.3255,1,0,0.0231,0,0,0.7411,1
+w050-begum-bazar,Begum Bazar,Central Zone,0,0.3196,0,0,0.4155,1,0,0.0122,0,0,0.4571,1
+w051-goshamahal,Goshamahal,Central Zone,0,0.4561,1,1,0.3828,1,0,0.0113,0,1,0.9251,1
+w052-puranapool,Puranapool,South Zone,1,0.4063,1,0,0.3505,1,0,0.0167,0,1,0.6559,1
+w053-doodh-bowli,Doodh Bowli,South Zone,0,0.1804,0,0,0.2413,1,0,0.089,0,0,0.3698,1
+w054-jahanuma,Jahanuma,South Zone,0,0.0135,0,0,0.3665,1,0,0.0184,0,0,0.3006,1
+w055-ramnaspura,Ramnaspura,South Zone,0,0.2231,0,0,0.3275,1,0,0.0132,0,0,0.2364,1
+w056-kishanbagh,Kishanbagh,South Zone,0,0.4992,1,0,0.2807,1,0,0.0446,0,0,0.5212,1
+w057-suleman-nagar,Suleman Nagar,South Zone,0,0.022,0,0,0.3896,1,0,0.0122,0,0,0.2202,1
+w058-shastripuram,Shastripuram,South Zone,0,0.0131,0,0,0.3008,1,0,0.0197,0,0,0.163,1
+w059-mailardevpally,Mailardevpally,South Zone,0,0.0141,0,0,0.4062,1,0,0.0271,0,0,0.4815,1
+w060-rajendra-nagar,Rajendra Nagar,South Zone,0,0.0591,0,0,0.4678,1,1,0.0264,0,1,0.8722,1
+w061-attapur,Attapur,South Zone,0,0.2505,0,0,0.2729,1,0,0.0067,0,0,0.2854,1
+w062-ziaguda,Ziaguda,Central Zone,1,0.3796,1,0,0.3013,1,0,0.0536,0,1,0.523,1
+w063-mangalhat,Mangalhat,Central Zone,0,0.2238,0,0,0.2878,1,0,0.0276,0,0,0.4505,1
+w064-dattatreya-nagar,Dattatreya Nagar,Central Zone,0,0.0425,0,0,0.1429,0,0,0.0018,0,0,0.038,0
+w065-karwan,Karwan,Central Zone,1,0.144,0,1,0.3073,1,0,0.0339,0,1,0.5503,1
+w066-langar-houz,Langar Houz,Central Zone,1,0.0117,0,0,0.4385,1,0,0.0224,0,1,0.807,1
+w067-golconda,Golconda,Central Zone,0,0.1236,0,1,0.4474,1,0,0.0079,0,1,0.7867,1
+w068-tolichowki,Tolichowki,Central Zone,0,0.0064,0,1,0.3615,1,0,0.0086,0,1,0.3086,1
+w069-nanal-nagar,Nanal Nagar,Central Zone,0,0.0005,0,0,0.2122,1,0,0.0034,0,0,0.1182,0
+w070-mehdipatnam,Mehdipatnam,Central Zone,0,0.0026,0,0,0.39,1,0,0.0033,0,0,0.4553,1
+w071-gudimalkapur,Gudimalkapur,Central Zone,0,0.0722,0,0,0.3991,1,0,0.0017,0,0,0.3784,1
+w072-asif-nagar,Asif Nagar,Central Zone,0,0.0328,0,0,0.1735,1,0,0.0151,0,0,0.1455,1
+w073-vijay-nagar-colony,Vijay Nagar Colony,Central Zone,0,0.0041,0,0,0.4182,1,0,0.0048,0,0,0.4943,1
+w074-ahmed-nagar,Ahmed Nagar,Central Zone,0,0.0071,0,0,0.4594,1,0,0.0055,0,0,0.5342,1
+w075-red-hills,Red Hills,Central Zone,0,0.0056,0,1,0.3694,1,0,0.0015,0,1,0.1407,1
+w076-mallepally,Mallepally,Central Zone,0,0.0064,0,1,0.177,1,0,0.0049,0,1,0.1491,1
+w077-jambagh,Jambagh,Central Zone,0,0.0217,0,0,0.3581,1,0,0.0154,0,0,0.3003,1
+w078-gunfoundry,Gunfoundry,Central Zone,0,0.0391,0,0,0.6593,1,0,0.0435,0,0,0.8362,1
+w079-himayath-nagar,Himayath Nagar,Central Zone,0,0.112,0,1,0.2603,1,1,0.1873,1,1,0.3521,1
+w080-kachiguda,Kachiguda,Central Zone,0,0.2226,0,1,0.2985,1,0,0.0061,0,1,0.2795,1
+w081-nallakunta,Nallakunta,Central Zone,0,0.1151,0,1,0.3344,1,0,0.0208,0,1,0.4606,1
+w082-golnaka,Golnaka,Central Zone,0,0.4295,1,0,0.3801,1,1,0.0717,0,1,0.5228,1
+w083-amberpet,Amberpet,Central Zone,1,0.2821,0,0,0.3608,1,0,0.0291,0,1,0.3806,1
+w084-bagh-amberpet,Bagh Amberpet,Central Zone,0,0.1338,0,0,0.3021,1,0,0.0025,0,0,0.1771,1
+w085-adikmet,Adikmet,Central Zone,0,0.0214,0,0,0.1228,0,0,0.0185,0,0,0.1557,1
+w086-musheerabad,Musheerabad,Central Zone,0,0.0153,0,0,0.101,0,0,0.0223,0,0,0.0729,0
+w087-ramnagar,Ramnagar,Central Zone,0,0.1104,0,0,0.3559,1,0,0.7834,1,0,0.4242,1
+w088-bholakpur,Bholakpur,Central Zone,0,0.0105,0,0,0.2073,1,1,0.0137,0,1,0.1571,1
+w089-gandhinagar,Gandhinagar,Central Zone,0,0.1135,0,0,0.2463,1,1,0.3578,1,1,0.2806,1
+w090-kavadiguda,Kavadiguda,Central Zone,0,0.1799,0,0,0.3703,1,1,0.4558,1,1,0.5279,1
+w091-khairatabad,Khairatabad,Central Zone,0,0.0713,0,0,0.4143,1,0,0.0333,0,0,0.5784,1
+w092-venkateshwara-colony,Venkateshwara Colony,Central Zone,0,0.0279,0,0,0.4776,1,0,0.3908,1,0,0.7499,1
+w093-banjara-hills,Banjara Hills,Central Zone,0,0.022,0,1,0.4174,1,0,0.0373,0,1,0.6939,1
+w094-shaikpet,Shaikpet,Central Zone,0,0.0163,0,1,0.442,1,0,0.0089,0,1,0.7778,1
+w095-jubilee-hills,Jubilee Hills,Central Zone,0,0.0156,0,1,0.4642,1,0,0.0217,0,1,0.4907,1
+w096-yousufguda,Yousufguda,Central Zone,0,0.0032,0,0,0.3611,1,0,0.0035,0,0,0.1926,1
+w097-somajiguda,Somajiguda,Central Zone,0,0.0112,0,1,0.3226,1,0,0.0037,0,1,0.0971,0
+w098-ameerpet,Ameerpet,Central Zone,0,0.0435,0,0,0.4676,1,0,0.0162,0,0,0.6885,1
+w099-vengal-rao-nagar,Vengal Rao Nagar,Central Zone,0,0.0028,0,0,0.3724,1,0,0.0048,0,0,0.2324,1
+w100-sanath-nagar,Sanath Nagar,Central Zone,0,0.0016,0,0,0.3234,1,0,0.0122,0,0,0.2832,1
+w101-erragadda,Erragadda,Central Zone,0,0.0,0,0,0.1907,1,0,0.0044,0,0,0.0546,0
+w102-rahmath-nagar,Rahmath Nagar,Central Zone,0,0.0007,0,0,0.5237,1,0,0.1097,0,0,0.3488,1
+w103-borabanda,Borabanda,Central Zone,0,0.0071,0,1,0.3426,1,0,0.3209,1,1,0.4894,1
+w104-kondapur,Kondapur,West Zone,0,0.0112,0,1,0.5123,1,0,0.0157,0,1,0.5323,1
+w105-gachibowli,Gachibowli,West Zone,0,0.0074,0,1,0.543,1,0,0.0154,0,1,0.4898,1
+w106-serilingampally,Serilingampally,West Zone,0,0.0105,0,0,0.6514,1,0,0.0106,0,0,0.7214,1
+w107-madhapur,Madhapur,West Zone,0,0.0,0,1,0.497,1,0,0.0056,0,1,0.3691,1
+w108-miyapur,Miyapur,West Zone,0,0.0086,0,1,0.4511,1,1,0.0051,0,1,0.1797,1
+w109-hafeezpet,Hafeezpet,West Zone,0,0.0082,0,0,0.436,1,0,0.0058,0,0,0.2573,1
+w110-chandanagar,Chandanagar,West Zone,0,0.0179,0,0,0.3441,1,0,0.1376,1,0,0.1348,1
+w111-bharati-nagar,Bharati Nagar,West Zone,0,0.0283,0,0,0.497,1,0,0.0137,0,0,0.6758,1
+w112-ramachandrapuram,Ramachandrapuram,West Zone,0,0.0459,0,0,0.2943,1,0,0.2667,1,0,0.2599,1
+w114-kphb-colony,KPHB Colony,West Zone,0,0.0033,0,0,0.5628,1,0,0.0043,0,0,0.317,1
+w115-balaji-nagar,Balaji Nagar,West Zone,0,0.0326,0,0,0.6118,1,0,0.0366,0,0,0.8452,1
+w116-allapur,Allapur,West Zone,0,0.0044,0,0,0.4421,1,0,0.0105,0,0,0.2675,1
+w117-moosapet,Moosapet,West Zone,0,0.0024,0,0,0.4626,1,0,0.0066,0,0,0.2371,1
+w118-fateh-nagar,Fateh Nagar,West Zone,0,0.007,0,0,0.2712,1,0,0.41,1,0,0.5206,1
+w119-old-bowenpally,Old Bowenpally,West Zone,0,0.01,0,0,0.3086,1,0,0.0849,0,0,0.2697,1
+w120-balanagar,Balanagar,West Zone,0,0.0238,0,0,0.3258,1,0,0.0488,0,0,0.6659,1
+w121-kukatpally,Kukatpally,West Zone,0,0.0173,0,1,0.3599,1,0,0.3962,1,1,0.618,1
+w122-vivekananda-nagar-colony,Vivekananda Nagar Colony,West Zone,0,0.0122,0,0,0.4632,1,0,0.0827,0,0,0.6279,1
+w123-hydernagar,Hydernagar,West Zone,0,0.0025,0,0,0.4413,1,0,0.0561,0,0,0.2375,1
+w124-alwyn-colony,Alwyn Colony,West Zone,0,0.0445,0,0,0.4246,1,0,0.0923,0,0,0.3059,1
+w125-gajularamaram,Gajularamaram,North Zone,0,0.0115,0,0,0.633,1,0,0.0386,0,0,0.8618,1
+w126-jagathgirigutta,Jagathgirigutta,North Zone,0,0.0065,0,0,0.5156,1,0,0.1158,1,0,0.4207,1
+w127-rangareddy-nagar,Rangareddy Nagar,North Zone,0,0.0039,0,0,0.2643,1,0,0.507,1,0,0.1863,1
+w128-chintal,Chintal,North Zone,0,0.0137,0,1,0.2326,1,0,0.1046,0,1,0.3499,1
+w129-suraram,Suraram,North Zone,0,0.0152,0,1,0.4506,1,0,0.065,0,1,0.3303,1
+w130-subash-nagar,Subash Nagar,North Zone,0,0.0439,0,1,0.4531,1,0,0.2103,1,1,0.6721,1
+w131-quthbullapur,Quthbullapur,North Zone,0,0.0269,0,0,0.3535,1,1,0.0206,0,1,0.4231,1
+w132-jeedimetla,Jeedimetla,North Zone,0,0.0217,0,0,0.4982,1,0,0.2073,1,0,0.298,1
+w133-macha-bolarum,Macha Bolarum,North Zone,0,0.0002,0,0,0.6013,1,0,0.0207,0,0,0.3583,1
+w134-alwal,Alwal,North Zone,0,0.0021,0,1,0.2435,1,1,0.008,0,1,0.1258,1
+w135-venkatapuram,Venkatapuram,North Zone,0,0.0006,0,0,0.4078,1,0,0.0432,0,0,0.5752,1
+w136-neredmet,Neredmet,North Zone,0,0.0018,0,0,0.459,1,0,0.0278,0,0,0.3095,1
+w137-vinayak-nagar,Vinayak Nagar,North Zone,0,0.0338,0,0,0.3941,1,0,0.0201,0,0,0.3879,1
+w138-moula-ali,Moula Ali,North Zone,0,0.0031,0,0,0.4378,1,0,0.0036,0,0,0.453,1
+w139-east-anand-bagh,East Anand Bagh,North Zone,0,0.0019,0,0,0.3788,1,0,0.0172,0,0,0.3192,1
+w140-malkajgiri,Malkajgiri,North Zone,0,0.0139,0,1,0.4048,1,0,0.0578,0,1,0.4606,1
+w141-gautham-nagar,Gautham Nagar,North Zone,0,0.0004,0,0,0.3045,1,0,0.0454,0,0,0.5274,1
+w142-addagutta,Addagutta,North Zone,0,0.0002,0,0,0.1686,0,0,0.0034,0,0,0.0532,0
+w143-tarnaka,Tarnaka,North Zone,0,0.0031,0,0,0.2901,1,0,0.0136,0,0,0.2592,1
+w144-mettuguda,Mettuguda,North Zone,0,0.0004,0,0,0.2022,1,0,0.0053,0,0,0.2323,1
+w145-seethaphalmandi,Seethaphalmandi,North Zone,0,0.0055,0,0,0.1104,0,0,0.0171,0,0,0.0961,0
+w146-boudha-nagar,Boudha Nagar,North Zone,0,0.0243,0,0,0.0575,0,0,0.0413,0,0,0.066,0
+w147-bansilapet,Bansilapet,North Zone,0,0.0004,0,0,0.1568,0,0,0.0093,0,0,0.0682,0
+w148-ramgopalpet,Ramgopalpet,North Zone,0,0.0314,0,0,0.4627,1,0,0.0615,0,0,0.5563,1
+w149-begumpet,Begumpet,North Zone,0,0.037,0,1,0.2044,1,0,0.0264,0,1,0.1898,1
+w150-monda-market,Monda Market,North Zone,0,0.0,0,0,0.2227,1,0,0.002,0,0,0.0673,0

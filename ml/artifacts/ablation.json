@@ -1,0 +1,114 @@
+{
+  "note": "Same CV protocol as ml/train.py (5-fold x10, leave-one-zone-out). 'capstone1' = old labels + 14 features (saved metrics); 'new_labels' = current labels + the same 14 features; 'new_labels_and_features' = current labels + all features.",
+  "features_capstone1": [
+    "elev_mean_m",
+    "rel_elev_m",
+    "elev_std_m",
+    "low_lying_frac",
+    "dist_musi_km",
+    "dist_waterbody_km",
+    "waterbody_frac_500m",
+    "drain_density_km_km2",
+    "built_up_frac",
+    "road_density_km_km2",
+    "green_frac",
+    "imperviousness",
+    "upstream_lake_ha_3km",
+    "rain_p99_daily_mm"
+  ],
+  "features_added": [
+    "culvert_density_per_km2",
+    "dist_nala_km",
+    "nala_encroach_frac",
+    "lake_encroach_frac",
+    "lake_density_per_km2",
+    "sink_frac",
+    "slope_mean_pct"
+  ],
+  "targets": {
+    "river": {
+      "n_positive_now": 9,
+      "capstone1": {
+        "model": "Random Forest",
+        "n_positive": 7,
+        "cv_roc_auc": 0.8894,
+        "spatial_roc_auc": 0.8489
+      },
+      "new_labels": {
+        "model": "Random Forest",
+        "cv_roc_auc": 0.9189,
+        "cv_std": 0.1042,
+        "spatial_roc_auc": 0.8734
+      },
+      "new_labels_and_features": {
+        "model": "XGBoost",
+        "cv_roc_auc": 0.9259,
+        "cv_std": 0.1192,
+        "spatial_roc_auc": 0.8489
+      }
+    },
+    "waterlogging": {
+      "n_positive_now": 46,
+      "capstone1": {
+        "model": "Random Forest",
+        "n_positive": 34,
+        "cv_roc_auc": 0.5381,
+        "spatial_roc_auc": 0.5132
+      },
+      "new_labels": {
+        "model": "Random Forest",
+        "cv_roc_auc": 0.5341,
+        "cv_std": 0.0982,
+        "spatial_roc_auc": 0.5375
+      },
+      "new_labels_and_features": {
+        "model": "Random Forest",
+        "cv_roc_auc": 0.5548,
+        "cv_std": 0.0819,
+        "spatial_roc_auc": 0.552
+      }
+    },
+    "lake_breach": {
+      "n_positive_now": 16,
+      "capstone1": {
+        "model": "Gradient Boosting",
+        "n_positive": 15,
+        "cv_roc_auc": 0.5397,
+        "spatial_roc_auc": 0.3462
+      },
+      "new_labels": {
+        "model": "Gradient Boosting",
+        "cv_roc_auc": 0.4726,
+        "cv_std": 0.1577,
+        "spatial_roc_auc": 0.358
+      },
+      "new_labels_and_features": {
+        "model": "Gradient Boosting",
+        "cv_roc_auc": 0.4984,
+        "cv_std": 0.154,
+        "spatial_roc_auc": 0.4089
+      }
+    },
+    "any": {
+      "n_positive_now": 62,
+      "capstone1": {
+        "model": "XGBoost",
+        "n_positive": 47,
+        "cv_roc_auc": 0.5949,
+        "spatial_roc_auc": 0.5185
+      },
+      "new_labels": {
+        "model": "XGBoost",
+        "cv_roc_auc": 0.5616,
+        "cv_std": 0.0904,
+        "spatial_roc_auc": 0.5684
+      },
+      "new_labels_and_features": {
+        "model": "Random Forest",
+        "cv_roc_auc": 0.6107,
+        "cv_std": 0.0866,
+        "spatial_roc_auc": 0.6009
+      }
+    }
+  }
+}

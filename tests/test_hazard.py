@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from ml.hazard import Scenario, calibrated_capacity, combine, curve_number, hazard, scs_runoff_mm, urbanized_features
+from ml.hazard import Scenario, calibrated_capacity, combine, combine_mechanisms, curve_number, hazard, scs_runoff_mm, urbanized_features
 
 
 def _df(n=4):
@@ -65,14 +65,29 @@ def test_combine_is_zero_without_hazard():
 
 
 def test_drains_calibrated_to_kirloskar_threshold():
-    # A ward with the median imperviousness should start to overflow at 120 mm/day, whatever the peak fraction.
+    # With the design storm shape, a median-imperviousness ward starts to overflow at 120 mm/day.
     d = _df()
     d["imperviousness"] = 0.55
-    for frac in (0.15, 0.3):
-        below = hazard(d, Scenario(rain_24h_mm=115, peak_fraction=frac)).drain_overload.max()
-        above = hazard(d, Scenario(rain_24h_mm=125, peak_fraction=frac)).drain_overload.min()
-        assert below == 0 and above > 0
+    below = hazard(d, Scenario(rain_24h_mm=115)).drain_overload.max()
+    above = hazard(d, Scenario(rain_24h_mm=125)).drain_overload.min()
+    assert below == 0 and above > 0
     assert calibrated_capacity(d, 0.3) > calibrated_capacity(d, 0.15)
+
+
+def test_peak_intensity_changes_overflow():
+    # Same daily rain, sharper peak hour -> drains overflow; gentler peak -> they cope.
+    d = _df()
+    d["imperviousness"] = 0.55
+    gentle = hazard(d, Scenario(rain_24h_mm=100, peak_intensity_mm_hr=15)).drain_overload.max()
+    sharp = hazard(d, Scenario(rain_24h_mm=100, peak_intensity_mm_hr=60)).drain_overload.min()
+    assert gentle == 0 and sharp > 0
+
+
+def test_no_rain_no_hazard_even_with_blocked_drains():
+    d = _df()
+    h = hazard(d, Scenario(rain_24h_mm=0, peak_intensity_mm_hr=100, drain_blockage_pct=80, wet_antecedent=True))
+    assert h.hazard_waterlogging.max() == 0 and h.hazard_lake_breach.max() == 0
+    assert Scenario(rain_24h_mm=40, peak_intensity_mm_hr=100).peak == 40
 
 
 def test_per_ward_rain_overrides_scalar():
@@ -94,3 +109,24 @@ def test_minimum_skill_gate():
     assert list(sus["river"]) == [0.1, 0.2, 0.8, 0.9]                      # skilled -> model used
     assert np.allclose(sus["waterlogging"], C.NEUTRAL_PRIOR)                # weak -> neutral prior
     assert "below" in src["waterlogging"] and "no model" in src["lake_breach"]
+
+
+
+def test_simulator_mode_can_reach_very_high():
+    from ml import risk
+    from ml.hazard import combine
+    d = _df()
+    d["imperviousness"] = 0.9
+    metrics = {"targets": {"waterlogging": {"deployed_cv_roc_auc": {"mean": 0.54}},
+                           "river": {"deployed_cv_roc_auc": {"mean": 0.89}},
+                           "lake_breach": {"deployed_cv_roc_auc": {"mean": 0.54}}}}
+    d["susceptibility_river"] = np.linspace(0.02, 0.54, len(d))
+    sus_sim, _ = risk.gated_susceptibility(d, metrics, simulator=True)
+    sus_old, _ = risk.gated_susceptibility(d, metrics)
+    hz = hazard(d, Scenario(rain_24h_mm=250, drain_blockage_pct=60, wet_antecedent=True, reservoir_release=True))
+    r_sim, _, _ = combine_mechanisms(sus_sim, hz)
+    r_old, _, _ = combine_mechanisms(sus_old, hz)
+    assert r_sim.max() >= 0.75            # 'Very high' is reachable in the simulator
+    assert r_old.max() < 0.75             # hindcast definition unchanged (capped as before)
+    assert np.isclose(np.nanmax(sus_sim["river"]), 1.0)
+    assert combine(np.array([np.nan]), np.array([0.0]))[0] == 0   # no storm, no risk

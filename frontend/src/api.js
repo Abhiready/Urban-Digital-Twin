@@ -19,6 +19,7 @@ export const api = {
   model: () => req("/model"),
   rainfall: () => req("/rainfall"),
   hindcast: () => req("/hindcast"),
+  progress: () => req("/progress"),
   sources: () => req("/sources"),
   presets: () => req("/scenarios/presets"),
   simulate: (params) => req("/simulate", { method: "POST", body: JSON.stringify(params) }),

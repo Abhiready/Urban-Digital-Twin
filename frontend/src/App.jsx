@@ -4,6 +4,7 @@ import MapView from "./views/MapView.jsx";
 import SimulateView from "./views/SimulateView.jsx";
 import ModelView from "./views/ModelView.jsx";
 import DataView from "./views/DataView.jsx";
+import AboutView from "./views/AboutView.jsx";
 import SetupNotice from "./components/SetupNotice.jsx";
 
 const VIEWS = [
@@ -11,6 +12,7 @@ const VIEWS = [
   { id: "simulate", label: "Simulate a storm", hint: "What if it rains this hard?" },
   { id: "model", label: "Model quality", hint: "How well the predictions hold up" },
   { id: "data", label: "Data & rainfall", hint: "Where every number comes from" },
+  { id: "about", label: "About", hint: "What this is and how it works" },
 ];
 
 export default function App() {
@@ -54,7 +56,10 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <p className="rail-foot">Capstone-1, Woxsen University. Real public data: OpenStreetMap, Copernicus DEM, ERA5, IMD.</p>
+        <div className="rail-foot">
+          <p><b>Data:</b> 145 GHMC wards · 82 cited flood reports · ERA5 rainfall 1991–2026 · OpenStreetMap · Copernicus DEM</p>
+          <p>Capstone Project-II, Woxsen University, 2026–27</p>
+        </div>
       </aside>
       <main className="stage">
         {error && <SetupNotice kind="offline" message={error} onRetry={load} />}
@@ -65,6 +70,7 @@ export default function App() {
             {view === "simulate" && <SimulateView wards={wards} />}
             {view === "model" && <ModelView targets={targets} wards={wards} />}
             {view === "data" && <DataView />}
+            {view === "about" && <AboutView />}
           </>
         )}
         {!error && !health && <div className="loading">Connecting to the API…</div>}

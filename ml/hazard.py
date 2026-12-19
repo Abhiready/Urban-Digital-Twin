@@ -31,12 +31,12 @@ class Scenario:
     @property
     def fraction(self) -> float:
         if self.peak_intensity_mm_hr is not None and self.rain_24h_mm > 0:
-            return self.peak_intensity_mm_hr / self.rain_24h_mm
+            return min(self.peak_intensity_mm_hr / self.rain_24h_mm, 1.0)   # the peak hour can't exceed the day's total
         return self.peak_fraction if self.peak_fraction is not None else C.PEAK_HOUR_FRACTION
 
     @property
     def peak(self) -> float:
-        return self.peak_intensity_mm_hr if self.peak_intensity_mm_hr is not None else self.rain_24h_mm * self.fraction
+        return self.rain_24h_mm * self.fraction
 
 
 def curve_number(imperv: np.ndarray, wet: bool) -> np.ndarray:
@@ -97,7 +97,10 @@ def hazard(df: pd.DataFrame, sc: Scenario, rain_mm: np.ndarray | None = None) ->
     if sc.drain_capacity_mm_hr is not None:
         cap0 = sc.drain_capacity_mm_hr
     elif C.CALIBRATE_DRAINS:
-        cap0 = calibrated_capacity(df, frac)
+        # Calibrated once, at the design storm shape: a median ward overflows at the Kirloskar 120 mm/day when
+        # the peak hour carries the usual share of the day's rain. A sharper burst (higher peak intensity for the
+        # same daily total) then overloads the drains sooner, and a gentler one later.
+        cap0 = calibrated_capacity(df, C.PEAK_HOUR_FRACTION)
     else:
         cap0 = C.DRAIN_CAPACITY_MM_HR
     cap = max(cap0 * (1 - min(sc.drain_blockage_pct, 90) / 100.0), 0.2)
@@ -145,7 +148,10 @@ MECHANISMS = ("waterlogging", "river", "lake_breach")
 
 
 def combine(susceptibility: np.ndarray, hz: np.ndarray) -> np.ndarray:
-    return np.sqrt(np.clip(susceptibility, 0, 1) * np.clip(hz, 0, 1))
+    """Risk = sqrt(susceptibility x hazard). NaN susceptibility means 'physics only': risk = hazard."""
+    s = np.asarray(susceptibility, dtype=float)
+    h = np.clip(np.asarray(hz, dtype=float), 0, 1)
+    return np.where(np.isnan(s), h, np.sqrt(np.clip(np.nan_to_num(s), 0, 1) * h))
 
 
 def combine_mechanisms(sus: dict[str, np.ndarray], hz: pd.DataFrame) -> tuple[np.ndarray, list[str], dict]:

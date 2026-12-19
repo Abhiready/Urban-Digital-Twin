@@ -38,7 +38,7 @@ def mechanism_susceptibility(df: pd.DataFrame, urbanization_pct: float) -> tuple
     def delta(t: str) -> np.ndarray:
         return _model_proba(t, urb) - _model_proba(t, df)
 
-    return risk.gated_susceptibility(df, store.metrics, delta if urb is not None and store.models else None)
+    return risk.gated_susceptibility(df, store.metrics, delta if urb is not None and store.models else None, simulator=True)
 
 
 def simulate(params: dict) -> dict:
@@ -53,7 +53,7 @@ def simulate(params: dict) -> dict:
     out["ward_name"] = df["ward_name"].values
     out["zone"] = df["zone"].values
     for m in MECHANISMS:
-        out[f"susceptibility_{m}"] = np.round(sus[m], 4)
+        out[f"susceptibility_{m}"] = [None if np.isnan(v) else round(float(v), 4) for v in sus[m]]
         out[f"risk_{m}"] = np.round(per[m], 4)
     out["risk"] = risk_arr.round(4)
     out["dominant"] = dominant

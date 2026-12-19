@@ -1,0 +1,15 @@
+/* Capstone-II additions, kept separate from styles.css */
+.plain-summary { margin: 10px 0 4px; padding: 10px 12px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; font-size: 14.5px; }
+.confidence { margin: 10px 0 0; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--rule); background: var(--sheet); }
+.confidence ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.conf-badge { display: inline-block; font-family: var(--display); font-weight: 600; font-size: 14px; padding: 1px 10px; border-radius: 999px; color: #fff; }
+.conf-high .conf-badge { background: var(--teal); }
+.conf-mid .conf-badge { background: var(--ochre); }
+.conf-low .conf-badge { background: var(--laterite); }
+.delta-up { color: var(--teal); font-weight: 600; }
+.delta-down { color: var(--laterite); font-weight: 600; }
+.delta-flat { color: var(--muted); }
+.progress-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 10px 0; }
+.progress-grid .card { padding: 10px 12px; }
+.progress-grid .card strong { font-family: var(--display); font-size: 28px; display: block; line-height: 1.1; }
+.progress-grid .card span { font-size: 13px; color: var(--muted); }

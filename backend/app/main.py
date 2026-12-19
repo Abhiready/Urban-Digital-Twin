@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse
 from ml import config as C
 from ml.pipeline.labels import reports_for
 
-from . import db, services
+from . import db, insights, services
 from .schemas import SaveScenarioIn, ScenarioIn
 from .store import DataNotReady, UnknownTarget, store
 
@@ -93,8 +93,12 @@ def ward_detail(ward_key: str, target: str | None = None):
         raise HTTPException(404, f"Unknown ward {ward_key}")
     r = {k: _clean(v) for k, v in row.iloc[0].to_dict().items()}
     city = {f: _clean(float(t[f].median())) for f in C.FEATURES}
+    ex = services.explain(ward_key, target)
+    tgt = ex["target"]
     return {"ward": r, "city_median": city, "feature_labels": C.FEATURE_LABELS,
-            "reports": reports_for(r["ward_name_full"]), "explanation": services.explain(ward_key, target),
+            "reports": reports_for(r["ward_name_full"]), "explanation": ex,
+            "summary": insights.summarize(ex, city, r.get("susceptibility")),
+            "confidence": insights.confidence(store.metrics, tgt, r, t),
             "susceptibility_by_target": {k: _clean(r.get(f"susceptibility_{k}")) for k in store.targets}}
 
 
@@ -149,6 +153,12 @@ def delete_scenario(sid: int):
         raise HTTPException(404, "Scenario not found")
 
 
+@app.get("/api/progress")
+def progress():
+    """Capstone-I baseline vs the current build (labels, features, model skill, hindcast)."""
+    return insights.progress()
+
+
 @app.get("/api/hindcast")
 def hindcast():
     store.require()
@@ -161,6 +171,14 @@ def hindcast():
 def rainfall():
     store.require()
     return store.rainfall
+
+
+def _report_stats() -> str:
+    import pandas as pd
+    if not C.FLOOD_REPORTS_CSV.exists():
+        return ""
+    r = pd.read_csv(C.FLOOD_REPORTS_CSV)
+    return f"{len(r)} reports, {r['ward_name_full'].nunique()} wards"
 
 
 @app.get("/api/sources")
@@ -177,6 +195,9 @@ def sources():
              "url": "https://www.opentopodata.org/datasets/srtm/" if "SRTM" in elev_src else "https://open-meteo.com/en/docs/elevation-api", "kind": "real", "used_for": "Low-lying ground, relief"},
             {"name": "Lakes, nalas, rivers, green cover, built-up land, roads", "provider": "OpenStreetMap via Overpass API",
              "url": "https://www.openstreetmap.org", "kind": "real", "used_for": "Hydrology & imperviousness features"},
+            {"name": "Street-level drain & lake-bund proxies", "provider": "Derived from OpenStreetMap nalas, lakes, roads, built-up land and the DEM grid",
+             "url": "https://www.openstreetmap.org", "kind": "derived",
+             "used_for": "Culvert crossings, nala & lake-shore encroachment, depressions, slope (stand-in for GHMC drain data)"},
             {"name": "Daily & hourly rainfall 1991–present", "provider": rain_src,
              "url": "https://power.larc.nasa.gov/" if "NASA" in rain_src else "https://open-meteo.com/en/docs/historical-weather-api", "kind": "real (reanalysis)", "used_for": "Climatology, return periods, scenario presets"},
             {"name": "Hyderabad rainfall 1901–2021", "provider": "IMD via OpenCity",
@@ -186,7 +207,7 @@ def sources():
             {"name": "Station rainfall, 13 Oct 2020", "provider": "TSDPS automatic weather stations via Telangana Today; IMD via The Watchers",
              "url": "https://telanganatoday.com/hyderabad-witnesses-heavy-rainfall-with-record-26-9-cm-at-hayathnagar", "kind": "real (observed)",
              "used_for": "October 2020 hindcast"},
-            {"name": "Reported flood events 2016–2026", "provider": "RMSI advisory, news reports (cited per row)",
+            {"name": "Reported flood events 2016–2026", "provider": f"RMSI advisory, news reports (cited per row): {_report_stats()}",
              "url": "datasets/labels/flood_reports.csv", "kind": "real (reported)", "used_for": "Training labels, tagged by flood mechanism"},
         ],
         "external_files_present": ext,

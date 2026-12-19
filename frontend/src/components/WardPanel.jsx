@@ -13,6 +13,19 @@ const SHOW = [
   ["green_frac", (v) => pct(v)],
 ];
 
+// Capstone-II street-level proxies
+const STREET = [
+  ["culvert_density_per_km2", (v) => `${num(v, 2)} /km²`],
+  ["dist_nala_km", (v) => `${num(v, 2)} km`],
+  ["nala_encroach_frac", (v) => pct(v)],
+  ["lake_encroach_frac", (v) => pct(v)],
+  ["lake_density_per_km2", (v) => `${num(v, 2)} /km²`],
+  ["sink_frac", (v) => pct(v)],
+  ["slope_mean_pct", (v) => `${num(v, 1)}%`],
+];
+
+const CONF_CLASS = { High: "conf-high", Moderate: "conf-mid", Low: "conf-low" };
+
 export default function WardPanel({ wardKey, target, scenarioRow, onClose }) {
   const [d, setD] = useState(null);
   const [err, setErr] = useState(null);
@@ -50,6 +63,13 @@ export default function WardPanel({ wardKey, target, scenarioRow, onClose }) {
           k === "any" ? null : <span key={k} className={k === d.explanation.target ? "on" : ""}>{MECH[k]?.short}: <b>{pct(v)}</b></span>
         ))}
       </div>
+      {d.confidence && (
+        <div className={`confidence ${CONF_CLASS[d.confidence.level] || ""}`}>
+          <span className="conf-badge">{d.confidence.level} confidence</span>
+          <ul>{d.confidence.reasons.map((r, i) => <li key={i}>{r}</li>)}</ul>
+        </div>
+      )}
+      {d.summary && <p className="plain-summary">{d.summary.text}</p>}
       {scenarioRow && (
         <div className="scenario-box">
           <div><strong>{pct(scenarioRow.risk)}</strong><span>risk in this storm ({scenarioRow.band}){scenarioRow.dominant !== "none" ? `, driven by ${MECH[scenarioRow.dominant]?.short.toLowerCase()}` : ""}</span></div>
@@ -88,6 +108,20 @@ export default function WardPanel({ wardKey, target, scenarioRow, onClose }) {
       <table className="compare">
         <tbody>
           {SHOW.map(([k, f]) => (
+            <tr key={k}>
+              <th>{d.feature_labels[k]}</th>
+              <td>{f(w[k])}</td>
+              <td className="muted">{f(d.city_median[k])}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h3>Street-level indicators</h3>
+      <p className="small">Built from OpenStreetMap nalas, lakes, roads and built-up land, plus the elevation grid.</p>
+      <table className="compare">
+        <tbody>
+          {STREET.filter(([k]) => w[k] !== undefined && w[k] !== null).map(([k, f]) => (
             <tr key={k}>
               <th>{d.feature_labels[k]}</th>
               <td>{f(w[k])}</td>
