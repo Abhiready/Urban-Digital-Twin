@@ -55,7 +55,7 @@ Everything is built from **real, public, cited data**: no synthetic datasets. On
 
 **Capstone-II progress (Review 1).** Compared with Capstone-I: cited flood reports 67 → 82, labelled wards 47 → 62, ward features 14 → 21. Cross-validated ROC-AUC, Capstone-I → now: river 0.89 → 0.93, waterlogging 0.54 → 0.55, lake breach 0.54 → 0.50, pooled 0.59 → 0.61. The extra reports alone lowered three of the four scores; the new street-level features then raised every one. The hindcast twin moved from 0.46 to 0.62 and now ranks above physics-only.
 
-**What this shows.** River flooding is well explained by terrain and distance to the Musi. Waterlogging and tank breaches are driven by street-level drains and the condition of individual lake bunds, which ward-level public data cannot capture, and the October 2020 hindcast confirms it. Street-level drain and lake-bund data is the identified next step (Capstone-II).
+**What this shows.** River flooding is well explained by terrain and distance to the Musi. Waterlogging and tank breaches are driven by street-level drains and the condition of individual lake bunds, which ward-level public data and OpenStreetMap proxies capture only partly. Official street-level drain and lake-bund data is the next step.
 
 ## Data (all real and public)
 
